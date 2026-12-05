@@ -1,5 +1,5 @@
 /**
- * Motor de cálculo da Calculadora — portado da classe Calculadora (Python/Tkinter).
+ * Motor de cálculo da Calculadora, portado da classe Calculadora (Python/Tkinter).
  * Sem dependências; puramente lógico para facilitar testes.
  *
  * Preserva a semântica da versão acadêmica:
