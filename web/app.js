@@ -93,7 +93,7 @@ document.querySelectorAll('.tecla').forEach((botao) => {
   });
 });
 
-// teclado — mesmo mapa da versão Tkinter
+// teclado, mesmo mapa da versão Tkinter
 const OPERACOES_TECLA = { '+': '+', '-': '\u2212', '*': '\u00d7', '/': '\u00f7' };
 
 document.addEventListener('keydown', (evento) => {
