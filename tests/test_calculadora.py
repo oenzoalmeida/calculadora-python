@@ -1,4 +1,4 @@
-"""Testes da classe Calculadora — o núcleo aritmético da versão Python.
+"""Testes da classe Calculadora, o núcleo aritmético da versão Python.
 
 Até aqui o CI só compilava o arquivo e confirmava que ele podia ser importado,
 o que prova apenas que a sintaxe é válida. A aritmética em si, que dá nome ao
