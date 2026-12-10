@@ -1,0 +1,158 @@
+{
+ "ambiente": {
+  "python": "3.13.18",
+  "plataforma": "Linux-7.3.4-x86_64-with-glibc2.35",
+  "mpmath": "1.4.1"
+ },
+ "lagrange_vs_newton": [
+  {
+   "caso": "Runge 1/(1+25x²), nós igualmente espaçados, n=15",
+   "erro_lagrange": 7.192007955709947,
+   "erro_newton": 7.192007955709935,
+   "dif_max": 9.481304630298837e-13
+  },
+  {
+   "caso": "Runge 1/(1+25x²), nós de Chebyshev, n=15",
+   "erro_lagrange": 0.04660111870635092,
+   "erro_newton": 0.046601118706350975,
+   "dif_max": 2.4615726124110893e-13
+  },
+  {
+   "caso": "exp(x), nós igualmente espaçados em [0, 3], n=12",
+   "erro_lagrange": 8.167255316493538e-09,
+   "erro_newton": 8.167258869207217e-09,
+   "dif_max": 6.039613253960852e-14
+  },
+  {
+   "caso": "exp(x), nós igualmente espaçados em [0, 3], n=25",
+   "erro_lagrange": 1.3097434248265927e-10,
+   "erro_newton": 7.599920692769047e-12,
+   "dif_max": 1.254818471352337e-10
+  },
+  {
+   "caso": "abs(x) em [-1, 1], nós igualmente espaçados, n=21",
+   "erro_lagrange": 95.18879717678978,
+   "erro_newton": 95.18879717696001,
+   "dif_max": 3.2298430596711114e-10
+  }
+ ],
+ "ordens_raizes": {
+  "x² − 2 (raiz simples)": {
+   "bissecao_razao_media": 0.5075648171073197,
+   "newton": 1.9997666710861988,
+   "secante": 1.6667131845572662
+  },
+  "x³ − x − 2 (raiz simples)": {
+   "bissecao_razao_media": 0.5631490767467221,
+   "newton": 1.999966294419253,
+   "secante": 1.7674238730374046
+  },
+  "(x − 1)² (raiz dupla)": {
+   "bissecao_razao_media": null,
+   "newton": 1.0,
+   "secante": 0.9877235624255539
+  }
+ },
+ "ordens_integracao": {
+  "exp(x) em [0, 1] (C^∞)": {
+   "trapezios_erro": 2.1849077751490142e-06,
+   "trapezios_ordem": 1.9999988993525397,
+   "simpson_erro": 2.2224444506946384e-12,
+   "simpson_ordem": 4.000090084548849
+  },
+  "sen(x) em [0, π] (C^∞)": {
+   "trapezios_erro": 2.509976494757815e-05,
+   "trapezios_ordem": 2.0000108634863327,
+   "simpson_erro": 2.520024189323067e-10,
+   "simpson_ordem": 4.00007817599256
+  },
+  "√x em [0, 1] (derivada → ∞ em 0)": {
+   "trapezios_erro": 5.011769013851808e-05,
+   "trapezios_ordem": 1.4923992012214906,
+   "simpson_erro": 1.9820463571185165e-05,
+   "simpson_ordem": 1.4999998355903374
+  },
+  "abs(x − 0,3) em [0, 1] (bico em 0,3)": {
+   "trapezios_erro": 2.4414062499977796e-06,
+   "trapezios_ordem": 2.584962500721156,
+   "simpson_erro": 1.6276041666651864e-06,
+   "simpson_ordem": 2.0
+  }
+ },
+ "condicionamento": [
+  {
+   "n": 4,
+   "cond": 28374.99999999843,
+   "residuo_rel": 9.448706592555505e-18,
+   "erro_rel": 4.2474665759887774e-14
+  },
+  {
+   "n": 6,
+   "cond": 29070279.00258411,
+   "residuo_rel": 3.6825226000794774e-18,
+   "erro_rel": 2.4649904972350865e-11
+  },
+  {
+   "n": 8,
+   "cond": 33872790931.846584,
+   "residuo_rel": 4.643080833166452e-18,
+   "erro_rel": 1.0102503316234602e-08
+  },
+  {
+   "n": 10,
+   "cond": 35353557802179.4,
+   "residuo_rel": 2.129073363624724e-18,
+   "erro_rel": 1.1430403562488302e-05
+  }
+ ],
+ "gauss_seidel": [
+  {
+   "caso": "Dominante 4×4",
+   "convergiu": true,
+   "iter": 14
+  },
+  {
+   "caso": "Simétrica definida positiva 3×3",
+   "convergiu": true,
+   "iter": 21
+  },
+  {
+   "caso": "Sem dominância [[1, 2], [3, 1]]",
+   "convergiu": false
+  }
+ ],
+ "parser_ulp": {
+  "sin(x)*cos(x)": 2,
+  "exp(x)": 0,
+  "atan(x)": 0,
+  "ln(x)+x": 4,
+  "x^2-2": 195,
+  "sin(x)^2+cos(x)^2": 2
+ },
+ "benchmarks": [
+  {
+   "caso": "Bisseção, tol 1e-14",
+   "mediana_ms": 0.09329400006663491,
+   "min_ms": 0.09237500000836008,
+   "max_ms": 0.09987800001454161
+  },
+  {
+   "caso": "Newton, tol 1e-14",
+   "mediana_ms": 0.028548000045702793,
+   "min_ms": 0.027427999953033577,
+   "max_ms": 0.038462000020444975
+  },
+  {
+   "caso": "Simpson, n = 20 000",
+   "mediana_ms": 50.85758200004875,
+   "min_ms": 50.62672300005033,
+   "max_ms": 51.60892200001399
+  },
+  {
+   "caso": "Gauss 30×30 (dominante)",
+   "mediana_ms": 3.5277670000368744,
+   "min_ms": 3.452637999998842,
+   "max_ms": 3.6676479999186995
+  }
+ ]
+}

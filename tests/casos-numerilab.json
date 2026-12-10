@@ -1,0 +1,3953 @@
+{
+ "_comentario": [
+  "Gerada por ferramentas/gerar_referencias.py. Não edite à mão.",
+  "Valores de referência: mpmath com 60 dígitos, escritos à mão no gerador.",
+  "Lida por tests/test_numerilab_tabelas.py e tests/numerilab.test.mjs."
+ ],
+ "categorias_erro": {
+  "expressao-vazia": "sintaxe",
+  "expressao-longa": "sintaxe",
+  "caractere-invalido": "sintaxe",
+  "numero-malformado": "sintaxe",
+  "token-inesperado": "sintaxe",
+  "fim-inesperado": "sintaxe",
+  "parentese-nao-fechado": "sintaxe",
+  "parentese-inesperado": "sintaxe",
+  "virgula-decimal": "sintaxe",
+  "funcao-desconhecida": "sintaxe",
+  "variavel-desconhecida": "sintaxe",
+  "aridade-invalida": "sintaxe",
+  "aninhamento-excessivo": "sintaxe",
+  "complexidade-excessiva": "sintaxe",
+  "divisao-por-zero": "dominio",
+  "dominio-invalido": "dominio",
+  "overflow": "precisao",
+  "nao-finito": "precisao",
+  "underflow": "precisao",
+  "sem-mudanca-de-sinal": "aplicabilidade",
+  "derivada-nula": "aplicabilidade",
+  "secante-horizontal": "aplicabilidade",
+  "pontos-repetidos": "aplicabilidade",
+  "diagonal-nula": "aplicabilidade",
+  "singular": "aplicabilidade",
+  "sistema-nao-quadrado": "aplicabilidade",
+  "divergencia": "convergencia",
+  "intervalo-invalido": "parametro",
+  "parametro-invalido": "parametro",
+  "dimensao-invalida": "parametro",
+  "limite-excedido": "parametro",
+  "passo-nao-representavel": "parametro"
+ },
+ "expressoes": [
+  {
+   "expr": "1+2*3",
+   "vars": {},
+   "esperado": 7.0,
+   "ulp": 8
+  },
+  {
+   "expr": "(1+2)*3",
+   "vars": {},
+   "esperado": 9.0,
+   "ulp": 8
+  },
+  {
+   "expr": "-2^2",
+   "vars": {},
+   "esperado": -4.0,
+   "ulp": 8
+  },
+  {
+   "expr": "2^3^2",
+   "vars": {},
+   "esperado": 512.0,
+   "ulp": 8
+  },
+  {
+   "expr": "(2^3)^2",
+   "vars": {},
+   "esperado": 64.0,
+   "ulp": 8
+  },
+  {
+   "expr": "2^-2",
+   "vars": {},
+   "esperado": 0.25,
+   "ulp": 8
+  },
+  {
+   "expr": "-2^-2",
+   "vars": {},
+   "esperado": -0.25,
+   "ulp": 8
+  },
+  {
+   "expr": "--3",
+   "vars": {},
+   "esperado": 3.0,
+   "ulp": 8
+  },
+  {
+   "expr": "+-+3",
+   "vars": {},
+   "esperado": -3.0,
+   "ulp": 8
+  },
+  {
+   "expr": "8/2/2",
+   "vars": {},
+   "esperado": 2.0,
+   "ulp": 8
+  },
+  {
+   "expr": "2-3-4",
+   "vars": {},
+   "esperado": -5.0,
+   "ulp": 8
+  },
+  {
+   "expr": "2*3^2",
+   "vars": {},
+   "esperado": 18.0,
+   "ulp": 8
+  },
+  {
+   "expr": "1e3+.5",
+   "vars": {},
+   "esperado": 1000.5,
+   "ulp": 8
+  },
+  {
+   "expr": "1.5E-2",
+   "vars": {},
+   "esperado": 0.015,
+   "ulp": 8
+  },
+  {
+   "expr": "5.",
+   "vars": {},
+   "esperado": 5.0,
+   "ulp": 8
+  },
+  {
+   "expr": "0.1+0.2",
+   "vars": {},
+   "esperado": 0.3,
+   "ulp": 8
+  },
+  {
+   "expr": "sin(pi/6)",
+   "vars": {},
+   "esperado": 0.5,
+   "ulp": 8
+  },
+  {
+   "expr": "cos(1)",
+   "vars": {},
+   "esperado": 0.5403023058681398,
+   "ulp": 8
+  },
+  {
+   "expr": "tan(0.5)",
+   "vars": {},
+   "esperado": 0.5463024898437905,
+   "ulp": 8
+  },
+  {
+   "expr": "asin(0.5)",
+   "vars": {},
+   "esperado": 0.5235987755982989,
+   "ulp": 8
+  },
+  {
+   "expr": "acos(-0.25)",
+   "vars": {},
+   "esperado": 1.8234765819369754,
+   "ulp": 8
+  },
+  {
+   "expr": "atan(2)",
+   "vars": {},
+   "esperado": 1.1071487177940904,
+   "ulp": 8
+  },
+  {
+   "expr": "atan2(1,-1)",
+   "vars": {},
+   "esperado": 2.356194490192345,
+   "ulp": 8
+  },
+  {
+   "expr": "sinh(1.5)",
+   "vars": {},
+   "esperado": 2.1292794550948173,
+   "ulp": 8
+  },
+  {
+   "expr": "cosh(1.5)",
+   "vars": {},
+   "esperado": 2.352409615243247,
+   "ulp": 8
+  },
+  {
+   "expr": "tanh(0.3)",
+   "vars": {},
+   "esperado": 0.2913126124515909,
+   "ulp": 8
+  },
+  {
+   "expr": "exp(1)",
+   "vars": {},
+   "esperado": 2.718281828459045,
+   "ulp": 8
+  },
+  {
+   "expr": "exp(-2.5)",
+   "vars": {},
+   "esperado": 0.0820849986238988,
+   "ulp": 8
+  },
+  {
+   "expr": "ln(10)",
+   "vars": {},
+   "esperado": 2.302585092994046,
+   "ulp": 8
+  },
+  {
+   "expr": "log10(1000)",
+   "vars": {},
+   "esperado": 3.0,
+   "ulp": 8
+  },
+  {
+   "expr": "log2(10)",
+   "vars": {},
+   "esperado": 3.321928094887362,
+   "ulp": 8
+  },
+  {
+   "expr": "sqrt(2)",
+   "vars": {},
+   "esperado": 1.4142135623730951,
+   "ulp": 8
+  },
+  {
+   "expr": "abs(-3.5)",
+   "vars": {},
+   "esperado": 3.5,
+   "ulp": 8
+  },
+  {
+   "expr": "floor(-2.5)",
+   "vars": {},
+   "esperado": -3.0,
+   "ulp": 8
+  },
+  {
+   "expr": "ceil(-2.5)",
+   "vars": {},
+   "esperado": -2.0,
+   "ulp": 8
+  },
+  {
+   "expr": "sign(-7)",
+   "vars": {},
+   "esperado": -1.0,
+   "ulp": 8
+  },
+  {
+   "expr": "min(3,1,2)",
+   "vars": {},
+   "esperado": 1.0,
+   "ulp": 8
+  },
+  {
+   "expr": "max(3;1;2)",
+   "vars": {},
+   "esperado": 3.0,
+   "ulp": 8
+  },
+  {
+   "expr": "rad(180)",
+   "vars": {},
+   "esperado": 3.141592653589793,
+   "ulp": 8
+  },
+  {
+   "expr": "deg(pi)",
+   "vars": {},
+   "esperado": 180.0,
+   "ulp": 8
+  },
+  {
+   "expr": "2*pi",
+   "vars": {},
+   "esperado": 6.283185307179586,
+   "ulp": 8
+  },
+  {
+   "expr": "tau/2",
+   "vars": {},
+   "esperado": 3.141592653589793,
+   "ulp": 8
+  },
+  {
+   "expr": "e^2",
+   "vars": {},
+   "esperado": 7.38905609893065,
+   "ulp": 8
+  },
+  {
+   "expr": "x^2-2",
+   "vars": {
+    "x": 1.5
+   },
+   "esperado": 0.25,
+   "ulp": 8
+  },
+  {
+   "expr": "sin(x)^2+cos(x)^2",
+   "vars": {
+    "x": 0.7
+   },
+   "esperado": 1.0,
+   "ulp": 8
+  },
+  {
+   "expr": "x^x",
+   "vars": {
+    "x": 2.5
+   },
+   "esperado": 9.882117688026186,
+   "ulp": 8
+  },
+  {
+   "expr": "(-8)^3",
+   "vars": {},
+   "esperado": -512.0,
+   "ulp": 8
+  },
+  {
+   "expr": "2^0.5",
+   "vars": {},
+   "esperado": 1.4142135623730951,
+   "ulp": 8
+  },
+  {
+   "expr": "−2×3÷4",
+   "vars": {},
+   "esperado": -1.5,
+   "ulp": 8
+  }
+ ],
+ "expressoes_erro": [
+  {
+   "expr": "",
+   "codigo": "expressao-vazia"
+  },
+  {
+   "expr": "   ",
+   "codigo": "expressao-vazia"
+  },
+  {
+   "expr": "1+",
+   "codigo": "fim-inesperado"
+  },
+  {
+   "expr": "*2",
+   "codigo": "token-inesperado"
+  },
+  {
+   "expr": "2x",
+   "codigo": "token-inesperado"
+  },
+  {
+   "expr": "2(3)",
+   "codigo": "token-inesperado"
+  },
+  {
+   "expr": "(1+2",
+   "codigo": "parentese-nao-fechado"
+  },
+  {
+   "expr": "1+2)",
+   "codigo": "parentese-inesperado"
+  },
+  {
+   "expr": "()",
+   "codigo": "token-inesperado"
+  },
+  {
+   "expr": "1,5",
+   "codigo": "virgula-decimal"
+  },
+  {
+   "expr": "(1,5)",
+   "codigo": "virgula-decimal"
+  },
+  {
+   "expr": "1.2.3",
+   "codigo": "numero-malformado"
+  },
+  {
+   "expr": ".",
+   "codigo": "numero-malformado"
+  },
+  {
+   "expr": "1..2",
+   "codigo": "numero-malformado"
+  },
+  {
+   "expr": "3 $ 4",
+   "codigo": "caractere-invalido"
+  },
+  {
+   "expr": "5%",
+   "codigo": "caractere-invalido"
+  },
+  {
+   "expr": "2**3",
+   "codigo": "token-inesperado"
+  },
+  {
+   "expr": "foo(1)",
+   "codigo": "funcao-desconhecida"
+  },
+  {
+   "expr": "y+1",
+   "codigo": "variavel-desconhecida"
+  },
+  {
+   "expr": "sin",
+   "codigo": "variavel-desconhecida"
+  },
+  {
+   "expr": "sin()",
+   "codigo": "aridade-invalida"
+  },
+  {
+   "expr": "sin(1,2)",
+   "codigo": "aridade-invalida"
+  },
+  {
+   "expr": "atan2(1)",
+   "codigo": "aridade-invalida"
+  },
+  {
+   "expr": "min(1)",
+   "codigo": "aridade-invalida"
+  },
+  {
+   "expr": "1/0",
+   "codigo": "divisao-por-zero"
+  },
+  {
+   "expr": "0/0",
+   "codigo": "divisao-por-zero"
+  },
+  {
+   "expr": "0^-1",
+   "codigo": "divisao-por-zero"
+  },
+  {
+   "expr": "1/(x-x)",
+   "codigo": "divisao-por-zero"
+  },
+  {
+   "expr": "sqrt(-1)",
+   "codigo": "dominio-invalido"
+  },
+  {
+   "expr": "ln(0)",
+   "codigo": "dominio-invalido"
+  },
+  {
+   "expr": "ln(-1)",
+   "codigo": "dominio-invalido"
+  },
+  {
+   "expr": "log10(0)",
+   "codigo": "dominio-invalido"
+  },
+  {
+   "expr": "asin(1.5)",
+   "codigo": "dominio-invalido"
+  },
+  {
+   "expr": "acos(-2)",
+   "codigo": "dominio-invalido"
+  },
+  {
+   "expr": "(-8)^(1/3)",
+   "codigo": "dominio-invalido"
+  },
+  {
+   "expr": "2^1024",
+   "codigo": "overflow"
+  },
+  {
+   "expr": "exp(710)",
+   "codigo": "overflow"
+  },
+  {
+   "expr": "1e308*10",
+   "codigo": "overflow"
+  },
+  {
+   "expr": "1e400",
+   "codigo": "overflow"
+  },
+  {
+   "expr": "cosh(1000)",
+   "codigo": "overflow"
+  },
+  {
+   "expr": "1e-400",
+   "codigo": "underflow"
+  },
+  {
+   "expr": "((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))",
+   "codigo": "aninhamento-excessivo"
+  },
+  {
+   "expr": "----------------------------------------------------------------------1",
+   "codigo": "aninhamento-excessivo"
+  },
+  {
+   "expr": "1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "codigo": "complexidade-excessiva"
+  },
+  {
+   "expr": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+   "codigo": "expressao-longa"
+  }
+ ],
+ "expressoes_avisos": [
+  {
+   "expr": "1e-200*1e-200",
+   "avisos": [
+    "underflow-zero"
+   ],
+   "valor": 0.0
+  },
+  {
+   "expr": "1e-160*1e-160",
+   "avisos": [
+    "underflow-subnormal"
+   ],
+   "valor": 1e-320
+  },
+  {
+   "expr": "exp(-800)",
+   "avisos": [
+    "underflow-zero"
+   ],
+   "valor": 0.0
+  },
+  {
+   "expr": "1e-300/1e10",
+   "avisos": [
+    "underflow-subnormal"
+   ],
+   "valor": 1e-310
+  },
+  {
+   "expr": "2*3",
+   "avisos": [],
+   "valor": 6.0
+  }
+ ],
+ "raizes": [
+  {
+   "metodo": "bissecao",
+   "expr": "x^2-2",
+   "ref": 1.4142135623730951,
+   "params": {
+    "a": 0,
+    "b": 2
+   },
+   "tol": 1e-10,
+   "motivo": "tolerancia-intervalo"
+  },
+  {
+   "metodo": "bissecao",
+   "expr": "x^3-x-2",
+   "ref": 1.5213797068045676,
+   "params": {
+    "a": 1,
+    "b": 2
+   },
+   "tol": 1e-12,
+   "motivo": "tolerancia-intervalo"
+  },
+  {
+   "metodo": "bissecao",
+   "expr": "cos(x)-x",
+   "ref": 0.7390851332151607,
+   "params": {
+    "a": 0,
+    "b": 1
+   },
+   "tol": 1e-12,
+   "motivo": "tolerancia-intervalo"
+  },
+  {
+   "metodo": "bissecao",
+   "expr": "exp(x)-3",
+   "ref": 1.0986122886681098,
+   "params": {
+    "a": 0,
+    "b": 2
+   },
+   "tol": 1e-12,
+   "motivo": "tolerancia-intervalo"
+  },
+  {
+   "metodo": "bissecao",
+   "expr": "x-1",
+   "ref": 1.0,
+   "params": {
+    "a": 0,
+    "b": 2
+   },
+   "tol": 1e-12,
+   "motivo": "residuo-zero",
+   "convergiu": false
+  },
+  {
+   "metodo": "bissecao",
+   "expr": "x*(x-3)",
+   "ref": 0.0,
+   "params": {
+    "a": 0,
+    "b": 1
+   },
+   "tol": 1e-12,
+   "motivo": "residuo-zero-no-extremo",
+   "convergiu": false
+  },
+  {
+   "metodo": "newton",
+   "expr": "x^2-2",
+   "ref": 1.4142135623730951,
+   "params": {
+    "x0": 1,
+    "df": "2*x"
+   },
+   "tol": 1e-12,
+   "motivo": "tolerancia-passo"
+  },
+  {
+   "metodo": "newton",
+   "expr": "x^3-x-2",
+   "ref": 1.5213797068045676,
+   "params": {
+    "x0": 1.5,
+    "df": "3*x^2-1"
+   },
+   "tol": 1e-12,
+   "motivos": [
+    "residuo-zero",
+    "tolerancia-passo"
+   ]
+  },
+  {
+   "metodo": "newton",
+   "expr": "cos(x)-x",
+   "ref": 0.7390851332151607,
+   "params": {
+    "x0": 1,
+    "df": "-sin(x)-1"
+   },
+   "tol": 1e-12,
+   "motivos": [
+    "residuo-zero",
+    "tolerancia-passo"
+   ]
+  },
+  {
+   "metodo": "newton",
+   "expr": "exp(x)-3",
+   "ref": 1.0986122886681098,
+   "params": {
+    "x0": 2,
+    "df": "exp(x)"
+   },
+   "tol": 1e-12,
+   "motivos": [
+    "residuo-zero",
+    "tolerancia-passo"
+   ]
+  },
+  {
+   "metodo": "secante",
+   "expr": "x^2-2",
+   "ref": 1.4142135623730951,
+   "params": {
+    "x0": 1,
+    "x1": 2
+   },
+   "tol": 1e-12,
+   "motivo": "tolerancia-passo"
+  },
+  {
+   "metodo": "secante",
+   "expr": "x^3-x-2",
+   "ref": 1.5213797068045676,
+   "params": {
+    "x0": 1,
+    "x1": 2
+   },
+   "tol": 1e-12,
+   "motivos": [
+    "residuo-zero",
+    "tolerancia-passo"
+   ]
+  },
+  {
+   "metodo": "secante",
+   "expr": "cos(x)-x",
+   "ref": 0.7390851332151607,
+   "params": {
+    "x0": 0,
+    "x1": 1
+   },
+   "tol": 1e-12,
+   "motivos": [
+    "residuo-zero",
+    "tolerancia-passo"
+   ]
+  },
+  {
+   "metodo": "falsa-posicao",
+   "expr": "x^2-2",
+   "ref": 1.4142135623730951,
+   "params": {
+    "a": 0,
+    "b": 2
+   },
+   "tol": 1e-10,
+   "motivo": "tolerancia-residuo"
+  },
+  {
+   "metodo": "falsa-posicao",
+   "expr": "x^3-x-2",
+   "ref": 1.5213797068045676,
+   "params": {
+    "a": 1,
+    "b": 2
+   },
+   "tol": 1e-12,
+   "motivo": "tolerancia-residuo"
+  },
+  {
+   "metodo": "falsa-posicao",
+   "expr": "cos(x)-x",
+   "ref": 0.7390851332151607,
+   "params": {
+    "a": 0,
+    "b": 1
+   },
+   "tol": 1e-12,
+   "motivos": [
+    "residuo-zero",
+    "tolerancia-residuo"
+   ]
+  },
+  {
+   "metodo": "falsa-posicao",
+   "expr": "x-1",
+   "ref": 1.0,
+   "params": {
+    "a": 0,
+    "b": 2
+   },
+   "tol": 1e-12,
+   "motivo": "residuo-zero",
+   "convergiu": false
+  },
+  {
+   "metodo": "falsa-posicao",
+   "expr": "x*(x-3)",
+   "ref": 0.0,
+   "params": {
+    "a": 0,
+    "b": 1
+   },
+   "tol": 1e-12,
+   "motivo": "residuo-zero-no-extremo",
+   "convergiu": false
+  }
+ ],
+ "raizes_erro": [
+  {
+   "metodo": "bissecao",
+   "expr": "x^2+1",
+   "params": {
+    "a": -1,
+    "b": 1
+   },
+   "codigo": "sem-mudanca-de-sinal"
+  },
+  {
+   "metodo": "bissecao",
+   "expr": "x",
+   "params": {
+    "a": 1,
+    "b": 0
+   },
+   "codigo": "intervalo-invalido"
+  },
+  {
+   "metodo": "bissecao",
+   "expr": "1/x",
+   "params": {
+    "a": -1,
+    "b": 1
+   },
+   "codigo": "divisao-por-zero"
+  },
+  {
+   "metodo": "newton",
+   "expr": "x^2-2",
+   "params": {
+    "x0": 0,
+    "df": "2*x"
+   },
+   "codigo": "derivada-nula"
+  },
+  {
+   "metodo": "secante",
+   "expr": "1",
+   "params": {
+    "x0": 0,
+    "x1": 1
+   },
+   "codigo": "secante-horizontal"
+  },
+  {
+   "metodo": "secante",
+   "expr": "x",
+   "params": {
+    "x0": 1,
+    "x1": 1
+   },
+   "codigo": "parametro-invalido"
+  },
+  {
+   "metodo": "falsa-posicao",
+   "expr": "x^2+1",
+   "params": {
+    "a": -1,
+    "b": 1
+   },
+   "codigo": "sem-mudanca-de-sinal"
+  },
+  {
+   "metodo": "falsa-posicao",
+   "expr": "x",
+   "params": {
+    "a": 1,
+    "b": 0
+   },
+   "codigo": "intervalo-invalido"
+  }
+ ],
+ "derivacao": [
+  {
+   "expr": "sin(x)",
+   "x": 1.0,
+   "metodo": "central",
+   "folga": 1e-09,
+   "ref": 0.5403023058681398
+  },
+  {
+   "expr": "exp(x)",
+   "x": 0.5,
+   "metodo": "central",
+   "folga": 1e-09,
+   "ref": 1.6487212707001282
+  },
+  {
+   "expr": "x^3-2*x",
+   "x": 2.0,
+   "metodo": "central",
+   "folga": 1e-09,
+   "ref": 10.0
+  },
+  {
+   "expr": "ln(x)",
+   "x": 2.0,
+   "metodo": "central",
+   "folga": 1e-09,
+   "ref": 0.5
+  },
+  {
+   "expr": "sin(x)",
+   "x": 1.0,
+   "metodo": "progressiva",
+   "folga": 1e-05,
+   "ref": 0.5403023058681398
+  },
+  {
+   "expr": "exp(x)",
+   "x": 0.5,
+   "metodo": "regressiva",
+   "folga": 1e-05,
+   "ref": 1.6487212707001282
+  },
+  {
+   "expr": "x^3-2*x",
+   "x": 2.0,
+   "metodo": "progressiva",
+   "folga": 1e-05,
+   "ref": 10.0
+  }
+ ],
+ "matrizes": [
+  {
+   "op": "somar",
+   "A": [
+    [
+     4.0,
+     -2.0,
+     1.0
+    ],
+    [
+     -2.0,
+     4.0,
+     -2.0
+    ],
+    [
+     1.0,
+     -2.0,
+     4.0
+    ]
+   ],
+   "B": [
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     -1.0
+    ],
+    [
+     3.0,
+     0.0,
+     2.0
+    ]
+   ],
+   "ref": [
+    [
+     5.0,
+     0.0,
+     1.0
+    ],
+    [
+     -2.0,
+     5.0,
+     -3.0
+    ],
+    [
+     4.0,
+     -2.0,
+     6.0
+    ]
+   ]
+  },
+  {
+   "op": "subtrair",
+   "A": [
+    [
+     4.0,
+     -2.0,
+     1.0
+    ],
+    [
+     -2.0,
+     4.0,
+     -2.0
+    ],
+    [
+     1.0,
+     -2.0,
+     4.0
+    ]
+   ],
+   "B": [
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     -1.0
+    ],
+    [
+     3.0,
+     0.0,
+     2.0
+    ]
+   ],
+   "ref": [
+    [
+     3.0,
+     -4.0,
+     1.0
+    ],
+    [
+     -2.0,
+     3.0,
+     -1.0
+    ],
+    [
+     -2.0,
+     -2.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "op": "multiplicar",
+   "A": [
+    [
+     4.0,
+     -2.0,
+     1.0
+    ],
+    [
+     -2.0,
+     4.0,
+     -2.0
+    ],
+    [
+     1.0,
+     -2.0,
+     4.0
+    ]
+   ],
+   "B": [
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     -1.0
+    ],
+    [
+     3.0,
+     0.0,
+     2.0
+    ]
+   ],
+   "ref": [
+    [
+     7.0,
+     6.0,
+     4.0
+    ],
+    [
+     -8.0,
+     0.0,
+     -8.0
+    ],
+    [
+     13.0,
+     0.0,
+     10.0
+    ]
+   ]
+  },
+  {
+   "op": "escalar",
+   "A": [
+    [
+     2.0,
+     1.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "c": 2.5,
+   "ref": [
+    [
+     5.0,
+     2.5
+    ],
+    [
+     2.5,
+     7.5
+    ]
+   ]
+  },
+  {
+   "op": "transposta",
+   "A": [
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     -1.0
+    ],
+    [
+     3.0,
+     0.0,
+     2.0
+    ]
+   ],
+   "ref": [
+    [
+     1.0,
+     0.0,
+     3.0
+    ],
+    [
+     2.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "op": "matriz-vetor",
+   "A": [
+    [
+     2.0,
+     1.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "v": [
+    3.0,
+    -4.0
+   ],
+   "ref": [
+    2.0,
+    -9.0
+   ]
+  },
+  {
+   "op": "produto-escalar",
+   "u": [
+    3.0,
+    -4.0
+   ],
+   "v": [
+    1.0,
+    2.0
+   ],
+   "ref": -5.0
+  },
+  {
+   "op": "norma",
+   "v": [
+    3.0,
+    -4.0
+   ],
+   "ref": 5.0
+  },
+  {
+   "op": "determinante",
+   "A": [
+    [
+     4.0,
+     -2.0,
+     1.0
+    ],
+    [
+     -2.0,
+     4.0,
+     -2.0
+    ],
+    [
+     1.0,
+     -2.0,
+     4.0
+    ]
+   ],
+   "ref": 36.0
+  },
+  {
+   "op": "determinante",
+   "A": [
+    [
+     2.0,
+     1.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "ref": 5.0
+  },
+  {
+   "op": "inversa",
+   "A": [
+    [
+     2.0,
+     1.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "ref": [
+    [
+     0.6,
+     -0.2
+    ],
+    [
+     -0.2,
+     0.4
+    ]
+   ]
+  }
+ ],
+ "integracao": [
+  {
+   "metodo": "trapezios",
+   "expr": "sin(x)",
+   "a": 0,
+   "b": 3.141592653589793,
+   "n": 16,
+   "regra_mp": 1.9935703437723393
+  },
+  {
+   "metodo": "trapezios",
+   "expr": "exp(x)",
+   "a": 0,
+   "b": 1,
+   "n": 20,
+   "regra_mp": 1.7186397889252212
+  },
+  {
+   "metodo": "trapezios",
+   "expr": "x^3-2*x",
+   "a": -1,
+   "b": 3,
+   "n": 8,
+   "regra_mp": 12.5
+  },
+  {
+   "metodo": "trapezios",
+   "expr": "1/(1+x^2)",
+   "a": 0,
+   "b": 1,
+   "n": 64,
+   "regra_mp": 0.7853879908714139
+  },
+  {
+   "metodo": "trapezios",
+   "expr": "sqrt(x)",
+   "a": 0,
+   "b": 1,
+   "n": 40,
+   "regra_mp": 0.665870965673531
+  },
+  {
+   "metodo": "simpson",
+   "expr": "sin(x)",
+   "a": 0,
+   "b": 3.141592653589793,
+   "n": 16,
+   "regra_mp": 2.0000165910479355
+  },
+  {
+   "metodo": "simpson",
+   "expr": "exp(x)",
+   "a": 0,
+   "b": 1,
+   "n": 20,
+   "regra_mp": 1.7182818881038566
+  },
+  {
+   "metodo": "simpson",
+   "expr": "x^3-2*x",
+   "a": -1,
+   "b": 3,
+   "n": 8,
+   "regra_mp": 12.0
+  },
+  {
+   "metodo": "simpson",
+   "expr": "1/(1+x^2)",
+   "a": 0,
+   "b": 1,
+   "n": 64,
+   "regra_mp": 0.785398163397304
+  },
+  {
+   "metodo": "simpson",
+   "expr": "sqrt(x)",
+   "a": 0,
+   "b": 1,
+   "n": 40,
+   "regra_mp": 0.6663457570891607
+  }
+ ],
+ "interpolacao": [
+  {
+   "xs": [
+    0,
+    1,
+    2
+   ],
+   "ys": [
+    1.0,
+    3.0,
+    7.0
+   ],
+   "x": 1.5,
+   "ref": 4.75
+  },
+  {
+   "xs": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "ys": [
+    0.0,
+    0.8414709848078965,
+    0.9092974268256817,
+    0.1411200080598672
+   ],
+   "x": 1.25,
+   "ref": 0.9333926820580364
+  },
+  {
+   "xs": [
+    -1,
+    -0.5,
+    0,
+    0.5,
+    1
+   ],
+   "ys": [
+    0.038461538461538464,
+    0.13793103448275862,
+    1.0,
+    0.13793103448275862,
+    0.038461538461538464
+   ],
+   "x": 0.75,
+   "ref": -0.3568260941644562
+  },
+  {
+   "xs": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4
+   ],
+   "ys": [
+    1.0,
+    1.2214027581601699,
+    1.4918246976412703,
+    1.8221188003905089,
+    2.225540928492468,
+    2.718281828459045,
+    3.3201169227365472,
+    4.0551999668446745
+   ],
+   "x": 0.33,
+   "ref": 1.3909681169558492
+  }
+ ],
+ "sistemas": [
+  {
+   "A": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "b": [
+    3,
+    5
+   ],
+   "classificacao": "determinado",
+   "solucao": [
+    0.8,
+    1.4
+   ]
+  },
+  {
+   "A": [
+    [
+     4,
+     -2,
+     1
+    ],
+    [
+     -2,
+     4,
+     -2
+    ],
+    [
+     1,
+     -2,
+     4
+    ]
+   ],
+   "b": [
+    11,
+    -16,
+    17
+   ],
+   "classificacao": "determinado",
+   "solucao": [
+    1.0,
+    -2.0,
+    3.0
+   ]
+  },
+  {
+   "A": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "b": [
+    4,
+    6,
+    3
+   ],
+   "classificacao": "determinado",
+   "solucao": [
+    1.6666666666666667,
+    -0.3333333333333333,
+    4.666666666666667
+   ]
+  },
+  {
+   "A": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "b": [
+    2,
+    4
+   ],
+   "classificacao": "indeterminado"
+  },
+  {
+   "A": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "b": [
+    1,
+    3
+   ],
+   "classificacao": "incompativel"
+  },
+  {
+   "A": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     8,
+     9
+    ]
+   ],
+   "b": [
+    1,
+    2,
+    3
+   ],
+   "classificacao": "indeterminado"
+  },
+  {
+   "A": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     8,
+     9
+    ]
+   ],
+   "b": [
+    1,
+    2,
+    4
+   ],
+   "classificacao": "incompativel"
+  },
+  {
+   "A": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     -1,
+     0
+    ]
+   ],
+   "b": [
+    3,
+    0
+   ],
+   "classificacao": "indeterminado"
+  },
+  {
+   "A": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "b": [
+    1,
+    2,
+    3
+   ],
+   "classificacao": "determinado",
+   "solucao": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "A": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "b": [
+    1,
+    2,
+    4
+   ],
+   "classificacao": "incompativel"
+  },
+  {
+   "A": [
+    [
+     1.0,
+     0.5,
+     0.3333333333333333,
+     0.25,
+     0.2,
+     0.16666666666666666,
+     0.14285714285714285,
+     0.125
+    ],
+    [
+     0.5,
+     0.3333333333333333,
+     0.25,
+     0.2,
+     0.16666666666666666,
+     0.14285714285714285,
+     0.125,
+     0.1111111111111111
+    ],
+    [
+     0.3333333333333333,
+     0.25,
+     0.2,
+     0.16666666666666666,
+     0.14285714285714285,
+     0.125,
+     0.1111111111111111,
+     0.1
+    ],
+    [
+     0.25,
+     0.2,
+     0.16666666666666666,
+     0.14285714285714285,
+     0.125,
+     0.1111111111111111,
+     0.1,
+     0.09090909090909091
+    ],
+    [
+     0.2,
+     0.16666666666666666,
+     0.14285714285714285,
+     0.125,
+     0.1111111111111111,
+     0.1,
+     0.09090909090909091,
+     0.08333333333333333
+    ],
+    [
+     0.16666666666666666,
+     0.14285714285714285,
+     0.125,
+     0.1111111111111111,
+     0.1,
+     0.09090909090909091,
+     0.08333333333333333,
+     0.07692307692307693
+    ],
+    [
+     0.14285714285714285,
+     0.125,
+     0.1111111111111111,
+     0.1,
+     0.09090909090909091,
+     0.08333333333333333,
+     0.07692307692307693,
+     0.07142857142857142
+    ],
+    [
+     0.125,
+     0.1111111111111111,
+     0.1,
+     0.09090909090909091,
+     0.08333333333333333,
+     0.07692307692307693,
+     0.07142857142857142,
+     0.06666666666666667
+    ]
+   ],
+   "b": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "classificacao": "determinado",
+   "solucao": [
+    -7.999999949964206,
+    503.9999950878592,
+    -7559.999915088206,
+    46199.999455705794,
+    -138599.99835567476,
+    216215.99746902086,
+    -168167.99807885004,
+    51479.99942952376
+   ],
+   "mal_condicionado": true
+  }
+ ],
+ "gauss_seidel": [
+  {
+   "A": [
+    [
+     4,
+     1,
+     0
+    ],
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     0,
+     1,
+     4
+    ]
+   ],
+   "b": [
+    5,
+    6,
+    5
+   ],
+   "solucao": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "convergiu": true
+  },
+  {
+   "A": [
+    [
+     10,
+     -1,
+     2
+    ],
+    [
+     -1,
+     11,
+     -1
+    ],
+    [
+     2,
+     -1,
+     10
+    ]
+   ],
+   "b": [
+    6,
+    25,
+    -11
+   ],
+   "solucao": [
+    1.0432692307692308,
+    2.269230769230769,
+    -1.0817307692307692
+   ],
+   "convergiu": true
+  },
+  {
+   "A": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "b": [
+    3,
+    4
+   ],
+   "solucao": null,
+   "convergiu": false
+  }
+ ],
+ "formatacao": [
+  {
+   "x": 0,
+   "digitos": 12,
+   "esperado": "0"
+  },
+  {
+   "x": 0,
+   "digitos": 6,
+   "esperado": "0"
+  },
+  {
+   "x": 1,
+   "digitos": 12,
+   "esperado": "1"
+  },
+  {
+   "x": 1,
+   "digitos": 6,
+   "esperado": "1"
+  },
+  {
+   "x": -1,
+   "digitos": 12,
+   "esperado": "-1"
+  },
+  {
+   "x": -1,
+   "digitos": 6,
+   "esperado": "-1"
+  },
+  {
+   "x": 0.5,
+   "digitos": 12,
+   "esperado": "0,5"
+  },
+  {
+   "x": 0.5,
+   "digitos": 6,
+   "esperado": "0,5"
+  },
+  {
+   "x": 0.3333333333333333,
+   "digitos": 12,
+   "esperado": "0,333333333333"
+  },
+  {
+   "x": 0.3333333333333333,
+   "digitos": 6,
+   "esperado": "0,333333"
+  },
+  {
+   "x": 0.6666666666666666,
+   "digitos": 12,
+   "esperado": "0,666666666667"
+  },
+  {
+   "x": 0.6666666666666666,
+   "digitos": 6,
+   "esperado": "0,666667"
+  },
+  {
+   "x": 0.30000000000000004,
+   "digitos": 12,
+   "esperado": "0,3"
+  },
+  {
+   "x": 0.30000000000000004,
+   "digitos": 6,
+   "esperado": "0,3"
+  },
+  {
+   "x": 100,
+   "digitos": 12,
+   "esperado": "100"
+  },
+  {
+   "x": 100,
+   "digitos": 6,
+   "esperado": "100"
+  },
+  {
+   "x": 123456789012345.0,
+   "digitos": 12,
+   "esperado": "123456789012000"
+  },
+  {
+   "x": 123456789012345.0,
+   "digitos": 6,
+   "esperado": "123457000000000"
+  },
+  {
+   "x": 1000000000000000.0,
+   "digitos": 12,
+   "esperado": "1e+15"
+  },
+  {
+   "x": 1000000000000000.0,
+   "digitos": 6,
+   "esperado": "1e+15"
+  },
+  {
+   "x": 1e+21,
+   "digitos": 12,
+   "esperado": "1e+21"
+  },
+  {
+   "x": 1e+21,
+   "digitos": 6,
+   "esperado": "1e+21"
+  },
+  {
+   "x": 1.5e-07,
+   "digitos": 12,
+   "esperado": "1,5e-7"
+  },
+  {
+   "x": 1.5e-07,
+   "digitos": 6,
+   "esperado": "1,5e-7"
+  },
+  {
+   "x": 1e-06,
+   "digitos": 12,
+   "esperado": "0,000001"
+  },
+  {
+   "x": 1e-06,
+   "digitos": 6,
+   "esperado": "0,000001"
+  },
+  {
+   "x": 1.2345e-05,
+   "digitos": 12,
+   "esperado": "0,000012345"
+  },
+  {
+   "x": 1.2345e-05,
+   "digitos": 6,
+   "esperado": "0,000012345"
+  },
+  {
+   "x": -1.2345e-06,
+   "digitos": 12,
+   "esperado": "-0,0000012345"
+  },
+  {
+   "x": -1.2345e-06,
+   "digitos": 6,
+   "esperado": "-0,0000012345"
+  },
+  {
+   "x": 1234567890.125,
+   "digitos": 12,
+   "esperado": "1234567890,13"
+  },
+  {
+   "x": 1234567890.125,
+   "digitos": 6,
+   "esperado": "1234570000"
+  },
+  {
+   "x": 0.30000000000000004,
+   "digitos": 12,
+   "esperado": "0,3"
+  },
+  {
+   "x": 0.30000000000000004,
+   "digitos": 6,
+   "esperado": "0,3"
+  },
+  {
+   "x": 9.9999999999995,
+   "digitos": 12,
+   "esperado": "10"
+  },
+  {
+   "x": 9.9999999999995,
+   "digitos": 6,
+   "esperado": "10"
+  },
+  {
+   "x": 99999.99999999999,
+   "digitos": 12,
+   "esperado": "100000"
+  },
+  {
+   "x": 99999.99999999999,
+   "digitos": 6,
+   "esperado": "100000"
+  },
+  {
+   "x": 1e+300,
+   "digitos": 12,
+   "esperado": "1e+300"
+  },
+  {
+   "x": 1e+300,
+   "digitos": 6,
+   "esperado": "1e+300"
+  },
+  {
+   "x": 5e-324,
+   "digitos": 12,
+   "esperado": "4,94065645841e-324"
+  },
+  {
+   "x": 5e-324,
+   "digitos": 6,
+   "esperado": "4,94066e-324"
+  },
+  {
+   "x": 1.7976931348623157e+308,
+   "digitos": 12,
+   "esperado": "1,79769313486e+308"
+  },
+  {
+   "x": 1.7976931348623157e+308,
+   "digitos": 6,
+   "esperado": "1,79769e+308"
+  },
+  {
+   "x": 3.141592653589793,
+   "digitos": 12,
+   "esperado": "3,14159265359"
+  },
+  {
+   "x": 3.141592653589793,
+   "digitos": 6,
+   "esperado": "3,14159"
+  },
+  {
+   "x": 2.718281828459045,
+   "digitos": 12,
+   "esperado": "2,71828182846"
+  },
+  {
+   "x": 2.718281828459045,
+   "digitos": 6,
+   "esperado": "2,71828"
+  },
+  {
+   "x": 100000000000000.0,
+   "digitos": 12,
+   "esperado": "100000000000000"
+  },
+  {
+   "x": 100000000000000.0,
+   "digitos": 6,
+   "esperado": "100000000000000"
+  },
+  {
+   "x": 123456789012.5,
+   "digitos": 12,
+   "esperado": "123456789013"
+  },
+  {
+   "x": 123456789012.5,
+   "digitos": 6,
+   "esperado": "123457000000"
+  },
+  {
+   "x": 1e-06,
+   "digitos": 12,
+   "esperado": "0,000001"
+  },
+  {
+   "x": 1e-06,
+   "digitos": 6,
+   "esperado": "0,000001"
+  },
+  {
+   "x": 1e-07,
+   "digitos": 12,
+   "esperado": "1e-7"
+  },
+  {
+   "x": 1e-07,
+   "digitos": 6,
+   "esperado": "1e-7"
+  },
+  {
+   "x": 12.5,
+   "digitos": 12,
+   "esperado": "12,5"
+  },
+  {
+   "x": 12.5,
+   "digitos": 6,
+   "esperado": "12,5"
+  },
+  {
+   "x": 1.25e-10,
+   "digitos": 12,
+   "esperado": "1,25e-10"
+  },
+  {
+   "x": 1.25e-10,
+   "digitos": 6,
+   "esperado": "1,25e-10"
+  },
+  {
+   "x": -0.0,
+   "digitos": 12,
+   "esperado": "0"
+  },
+  {
+   "x": -0.0,
+   "digitos": 6,
+   "esperado": "0"
+  }
+ ],
+ "ulp": [
+  {
+   "a": 1.0,
+   "b": 1.0,
+   "ulp": 0
+  },
+  {
+   "a": 1.0,
+   "b": 1.0000000000000002,
+   "ulp": 1
+  },
+  {
+   "a": 0.0,
+   "b": -0.0,
+   "ulp": 0
+  },
+  {
+   "a": 5e-324,
+   "b": -5e-324,
+   "ulp": 2
+  },
+  {
+   "a": -1.0,
+   "b": -1.0000000000000002,
+   "ulp": 1
+  },
+  {
+   "a": 1.0,
+   "b": 2.0,
+   "ulp": 4503599627370496
+  }
+ ],
+ "fuzz_expressoes": [
+  {
+   "expr": "((sqrt(abs((1.807 - (-2.22)))) / (-(0.021 + x))) ^ 3)",
+   "x": 0.8,
+   "ref": -14.603029853451126,
+   "escala": 14.603029853451126
+  },
+  {
+   "expr": "((x + (x / exp(x))) * (x ^ 2))",
+   "x": 0.8,
+   "ref": 0.7420564296280175,
+   "escala": 2.225540928492468
+  },
+  {
+   "expr": "atan(tanh((-0.021)))",
+   "x": 0.8,
+   "ref": -0.020993828721339647,
+   "escala": 1.0
+  },
+  {
+   "expr": "(((-1.094) - (-0.322)) - exp(sin((x - 0.133))))",
+   "x": 0.8,
+   "ref": -2.628386267789177,
+   "escala": 2.628386267789177
+  },
+  {
+   "expr": "(-1.349)",
+   "x": 0.8,
+   "ref": -1.349,
+   "escala": 1.349
+  },
+  {
+   "expr": "(x - (-(0.506 + x)))",
+   "x": 0.8,
+   "ref": 2.106,
+   "escala": 2.106
+  },
+  {
+   "expr": "((tanh((-x)) - ((-0.965) * (2.216 ^ 3))) * 1.604)",
+   "x": 0.8,
+   "ref": 15.77871873998093,
+   "escala": 15.77871873998093
+  },
+  {
+   "expr": "((x + (-0.061)) * sin(exp((-2.402))))",
+   "x": 0.8,
+   "ref": 0.06681525338164691,
+   "escala": 2.402
+  },
+  {
+   "expr": "(((-((-1.662) - 2.123)) * sin(((-2.353) / x))) + ((2.314 ^ 3) / sqrt(abs((-0.299)))))",
+   "x": 0.8,
+   "ref": 21.906481913920615,
+   "escala": 22.65971637811882
+  },
+  {
+   "expr": "((2.875 - ((-2.672) * (0.065 * (-1.748)))) * ((-(-x)) / ((x * (-0.481)) - (-2.646))))",
+   "x": 0.8,
+   "ref": 0.909749640898638,
+   "escala": 2.875
+  },
+  {
+   "expr": "(((sqrt(abs((-2.242))) + sqrt(abs(1.548))) / (((-2.701) * (-1.152)) / sin(x))) ^ 3)",
+   "x": 0.8,
+   "ref": 0.2524911843677182,
+   "escala": 4.337527818434349
+  },
+  {
+   "expr": "atan(sqrt(abs((-((-2.712) / x)))))",
+   "x": 0.8,
+   "ref": 1.073246400421849,
+   "escala": 3.3899999999999997
+  },
+  {
+   "expr": "(sqrt(abs(((-0.873) / x))) + ((((-0.811) - 1.252) + ((-0.485) ^ 3)) * ((0.938 ^ 2) ^ 2)))",
+   "x": 0.8,
+   "ref": -0.6407071383753503,
+   "escala": 2.177084125
+  },
+  {
+   "expr": "exp(((1.185 ^ 3) * ((x - (-0.047)) ^ 3)))",
+   "x": 0.8,
+   "ref": 2.7486943291297257,
+   "escala": 2.7486943291297257
+  },
+  {
+   "expr": "(-((x ^ 2) - (x - (0.253 / (-2.403)))))",
+   "x": 0.8,
+   "ref": 0.2652850603412401,
+   "escala": 2.403
+  },
+  {
+   "expr": "(sin(cos(x)) * 2.317)",
+   "x": 0.8,
+   "ref": 1.4868081274593483,
+   "escala": 2.317
+  },
+  {
+   "expr": "(sqrt(abs((x - (1.222 - 2.086)))) - cos((-(0.586 * 0.932))))",
+   "x": 0.8,
+   "ref": 0.4354317338767647,
+   "escala": 2.086
+  },
+  {
+   "expr": "exp((-x))",
+   "x": 0.8,
+   "ref": 0.44932896411722156,
+   "escala": 1.0
+  },
+  {
+   "expr": "(((-((-1.363) / 1.099)) - (-tanh(x))) - exp(cos(x)))",
+   "x": 0.8,
+   "ref": -0.10287659225276428,
+   "escala": 2.007131742866382
+  },
+  {
+   "expr": "tanh(((-(2.029 - x)) / atan(sqrt(abs((-2.605))))))",
+   "x": 0.8,
+   "ref": -0.8365355299947745,
+   "escala": 2.605
+  },
+  {
+   "expr": "((((x * (-0.891)) * (x + (-0.16))) * ((0.645 - 0.444) ^ 2)) - (x + ((x ^ 3) - (2.493 - (-0.581)))))",
+   "x": 0.8,
+   "ref": 1.7435693870079998,
+   "escala": 3.074
+  },
+  {
+   "expr": "(x * ((-((-1.303) * x)) - exp(sin((-2.306)))))",
+   "x": 0.8,
+   "ref": 0.4528749649826919,
+   "escala": 2.306
+  },
+  {
+   "expr": "(x - (-1.429))",
+   "x": 0.8,
+   "ref": 2.229,
+   "escala": 2.229
+  },
+  {
+   "expr": "exp((-(((-2.205) + (-0.102)) * ((-1.461) ^ 3))))",
+   "x": 0.8,
+   "ref": 0.0007507328744871059,
+   "escala": 7.194460662567
+  },
+  {
+   "expr": "((-x) + (-0.26))",
+   "x": 0.8,
+   "ref": -1.06,
+   "escala": 1.06
+  },
+  {
+   "expr": "((2.467 / x) - (-1.914))",
+   "x": 0.8,
+   "ref": 4.99775,
+   "escala": 4.99775
+  },
+  {
+   "expr": "((-1.158) - ((atan((-1.968)) - tanh((-0.076))) - (x + cos(1.295))))",
+   "x": 0.8,
+   "ref": 0.9391250702455365,
+   "escala": 2.0971250702455366
+  },
+  {
+   "expr": "cos((sin(cos(x)) * ((x + (-0.014)) ^ 2)))",
+   "x": 0.8,
+   "ref": 0.9224427113821398,
+   "escala": 1.0
+  },
+  {
+   "expr": "(x / (x - (-((-1.975) / 0.7))))",
+   "x": 0.8,
+   "ref": -0.39575971731448767,
+   "escala": 2.8214285714285716
+  },
+  {
+   "expr": "sin(atan(((x + 2.403) / (x + (-1.643)))))",
+   "x": 0.8,
+   "ref": -0.9670667149070782,
+   "escala": 3.799525504151839
+  },
+  {
+   "expr": "cos((-1.967))",
+   "x": 0.8,
+   "ref": -0.3859188960122663,
+   "escala": 1.967
+  },
+  {
+   "expr": "((2.044 + x) / (((x ^ 2) - 0.073) ^ 2))",
+   "x": 0.8,
+   "ref": 8.84633688866493,
+   "escala": 8.84633688866493
+  },
+  {
+   "expr": "(-1.558)",
+   "x": 0.8,
+   "ref": -1.558,
+   "escala": 1.558
+  },
+  {
+   "expr": "(sqrt(abs(((0.839 / x) * ((-2.253) + 2.876)))) ^ 3)",
+   "x": 0.8,
+   "ref": 0.5281290184009528,
+   "escala": 2.876
+  },
+  {
+   "expr": "(((x + (2.126 * 1.479)) * sin((x / 2.906))) * (atan((x ^ 2)) - (-sqrt(abs((-1.294))))))",
+   "x": 0.8,
+   "ref": 1.830068065811453,
+   "escala": 3.944354
+  },
+  {
+   "expr": "atan((((x - (-0.384)) - (2.045 - (-0.43))) ^ 3))",
+   "x": 0.8,
+   "ref": -1.1357425777841956,
+   "escala": 2.475
+  },
+  {
+   "expr": "(((-((-2.967) + x)) * 1.012) ^ 2)",
+   "x": 0.8,
+   "ref": 4.809266544015999,
+   "escala": 4.809266544015999
+  },
+  {
+   "expr": "((((0.444 - 1.917) * sin((-0.605))) - ((-0.75) / (x * x))) ^ 3)",
+   "x": 0.8,
+   "ref": 8.116499433749068,
+   "escala": 8.116499433749068
+  },
+  {
+   "expr": "(sqrt(abs((-1.441))) + tanh((atan(x) / (2.762 / (-1.02)))))",
+   "x": 0.8,
+   "ref": 0.9562686941405256,
+   "escala": 2.762
+  },
+  {
+   "expr": "(((-1.154) + ((-(-2.463)) - cos(x))) + (-0.874))",
+   "x": 0.8,
+   "ref": -0.2617067093471654,
+   "escala": 2.463
+  },
+  {
+   "expr": "sin(((-tanh((-0.965))) ^ 2))",
+   "x": 0.8,
+   "ref": 0.5288631672797973,
+   "escala": 1.0
+  },
+  {
+   "expr": "sin((sin((x / x)) / (((-2.435) ^ 3) ^ 2)))",
+   "x": 0.8,
+   "ref": 0.004036864502681586,
+   "escala": 208.44610929215327
+  },
+  {
+   "expr": "(2.084 - (-2.839))",
+   "x": 0.8,
+   "ref": 4.923,
+   "escala": 4.923
+  },
+  {
+   "expr": "(0.885 * (-atan(x)))",
+   "x": 0.8,
+   "ref": -0.5971457338678441,
+   "escala": 1.0
+  },
+  {
+   "expr": "((((0.185 + 2.828) ^ 2) + tanh((0.165 + (-1.262)))) + ((-sin(x)) ^ 2))",
+   "x": 0.8,
+   "ref": 8.793349934182537,
+   "escala": 9.078169
+  },
+  {
+   "expr": "(((-(2.45 ^ 3)) ^ 2) / ((cos(0.553) + (1.621 - x)) ^ 3))",
+   "x": 0.8,
+   "ref": 46.272674583919255,
+   "escala": 216.270112515625
+  },
+  {
+   "expr": "((((1.003 ^ 2) + (x / (-1.133))) ^ 3) / x)",
+   "x": 0.8,
+   "ref": 0.03372266094883461,
+   "escala": 1.133
+  },
+  {
+   "expr": "(((((-1.128) + (-1.935)) + cos(x)) ^ 3) + (0.934 * sin((x + (-1.338)))))",
+   "x": 0.8,
+   "ref": -13.72828984814996,
+   "escala": 13.72828984814996
+  },
+  {
+   "expr": "(-(cos((2.891 / x)) * (sqrt(abs(x)) ^ 2)))",
+   "x": 0.8,
+   "ref": 0.712471345286898,
+   "escala": 3.61375
+  },
+  {
+   "expr": "(cos(((-2.656) * (x * (-0.966)))) * (sqrt(abs((-0.384))) + ((x ^ 3) ^ 3)))",
+   "x": 0.8,
+   "ref": -0.34930973108951274,
+   "escala": 2.656
+  },
+  {
+   "expr": "(-(-((1.412 * 0.915) ^ 2)))",
+   "x": 0.8,
+   "ref": 1.6692123204,
+   "escala": 1.6692123204
+  },
+  {
+   "expr": "(0.39 / (((1.44 * x) ^ 3) + ((x + (-2.786)) ^ 3)))",
+   "x": 0.8,
+   "ref": -0.06186205305033086,
+   "escala": 7.833173255999999
+  },
+  {
+   "expr": "(-(((1.782 / (-0.524)) ^ 2) / (-0.423)))",
+   "x": 0.8,
+   "ref": 27.340878067166148,
+   "escala": 27.340878067166148
+  },
+  {
+   "expr": "((-2.432) - exp((-((-0.336) * x))))",
+   "x": 0.8,
+   "ref": -3.7403934361896156,
+   "escala": 3.7403934361896156
+  },
+  {
+   "expr": "((((-0.418) * (1.582 ^ 2)) ^ 3) * (((0.997 ^ 2) / 0.225) * (2.206 * ((-2.615) - 2.455))))",
+   "x": 0.8,
+   "ref": 56.57036569891371,
+   "escala": 56.57036569891371
+  },
+  {
+   "expr": "exp((2.505 + 0.928))",
+   "x": 0.8,
+   "ref": 30.96941176186761,
+   "escala": 30.96941176186761
+  },
+  {
+   "expr": "atan(1.783)",
+   "x": 0.8,
+   "ref": 1.0596592640387006,
+   "escala": 1.783
+  },
+  {
+   "expr": "(cos((cos((-2.094)) - exp((-2.345)))) - sqrt(abs(x)))",
+   "x": 0.8,
+   "ref": -0.06656185152927319,
+   "escala": 2.345
+  },
+  {
+   "expr": "(sqrt(abs((cos(x) / ((-1.045) * 2.87)))) - x)",
+   "x": 0.8,
+   "ref": -0.31802345647414265,
+   "escala": 2.99915
+  },
+  {
+   "expr": "(atan(cos((1.135 - (-0.203)))) * sqrt(abs(sin(((-0.714) + x)))))",
+   "x": 0.8,
+   "ref": 0.06645003396174778,
+   "escala": 1.338
+  },
+  {
+   "expr": "atan(1.112)",
+   "x": 0.8,
+   "ref": 0.8383788393015514,
+   "escala": 1.112
+  },
+  {
+   "expr": "((cos(((-1.777) / 0.591)) / (atan((-2.084)) * (x * (-0.686)))) - (cos(x) - tanh(sqrt(abs(2.465)))))",
+   "x": 0.8,
+   "ref": -1.3869568062527702,
+   "escala": 3.006768189509306
+  },
+  {
+   "expr": "sqrt(abs((-((x * 1.304) / (x - 0.435)))))",
+   "x": 0.8,
+   "ref": 1.6905863455561274,
+   "escala": 2.858082191780822
+  },
+  {
+   "expr": "exp((2.49 * sin((x - (-2.24)))))",
+   "x": 0.8,
+   "ref": 1.2872791256276903,
+   "escala": 3.04
+  },
+  {
+   "expr": "(2.48 / (-1.579))",
+   "x": 0.8,
+   "ref": -1.5706143128562382,
+   "escala": 2.48
+  },
+  {
+   "expr": "atan(((sin((-1.639)) * (0.538 + 2.853)) - exp((-2.753))))",
+   "x": 0.8,
+   "ref": -1.2884284360518716,
+   "escala": 3.446852394973148
+  },
+  {
+   "expr": "(cos(x) ^ 2)",
+   "x": 0.8,
+   "ref": 0.48540023884935557,
+   "escala": 1.0
+  },
+  {
+   "expr": "sqrt(abs(x))",
+   "x": 0.8,
+   "ref": 0.8944271909999159,
+   "escala": 1.0
+  },
+  {
+   "expr": "((sqrt(abs(atan((-1.58)))) / 2.162) ^ 2)",
+   "x": 0.8,
+   "ref": 0.21533495853810047,
+   "escala": 2.162
+  },
+  {
+   "expr": "(((x - 0.477) + (((-1.756) * 2.738) + exp((-1.938)))) * 0.822)",
+   "x": 0.8,
+   "ref": -3.568249683582422,
+   "escala": 4.807928
+  },
+  {
+   "expr": "((exp((-x)) * 2.069) / (((x ^ 3) / 1.672) + ((1.973 + (-0.289)) - sin((-1.652)))))",
+   "x": 0.8,
+   "ref": 0.3112437243605321,
+   "escala": 2.9869248887461874
+  },
+  {
+   "expr": "((((x * (-1.593)) ^ 2) + (x * (-1.337))) ^ 2)",
+   "x": 0.8,
+   "ref": 0.30746510426152973,
+   "escala": 1.62409536
+  },
+  {
+   "expr": "(((((-0.054) + 0.241) - tanh((-1.59))) ^ 3) + sqrt(abs((-(-0.211)))))",
+   "x": 0.8,
+   "ref": 1.816468476773261,
+   "escala": 1.816468476773261
+  },
+  {
+   "expr": "(exp(exp(((-2.521) * 1.051))) ^ 3)",
+   "x": 0.8,
+   "ref": 1.2362030021849817,
+   "escala": 2.649571
+  },
+  {
+   "expr": "(-1.881)",
+   "x": 0.8,
+   "ref": -1.881,
+   "escala": 1.881
+  },
+  {
+   "expr": "(-((-x) / ((-(-0.712)) ^ 3)))",
+   "x": 0.8,
+   "ref": 2.216409515879422,
+   "escala": 2.216409515879422
+  },
+  {
+   "expr": "sqrt(abs((atan((x * x)) / x)))",
+   "x": 0.8,
+   "ref": 0.8435884594254638,
+   "escala": 1.0
+  },
+  {
+   "expr": "(sin(((-0.124) * (0.634 - x))) * atan(tanh((1.45 * (-0.15)))))",
+   "x": 0.8,
+   "ref": -0.004341852201175833,
+   "escala": 1.45
+  },
+  {
+   "expr": "(x / (2.045 ^ 3))",
+   "x": 0.8,
+   "ref": 0.0935427320520035,
+   "escala": 8.552241125
+  },
+  {
+   "expr": "(sin(x) / (((2.378 ^ 3) * exp(x)) / tanh(cos(x))))",
+   "x": 0.8,
+   "ref": 0.014436343810703287,
+   "escala": 49.690981338894545
+  },
+  {
+   "expr": "((((1.619 - (-2.702)) * (x ^ 3)) - ((-1.39) + ((-1.591) - x))) / tanh(0.451))",
+   "x": 0.8,
+   "ref": 14.17804373785519,
+   "escala": 14.17804373785519
+  },
+  {
+   "expr": "(sin((2.158 + 2.623)) / (x ^ 2))",
+   "x": 0.8,
+   "ref": -1.55882372999114,
+   "escala": 4.781
+  },
+  {
+   "expr": "(cos(x) ^ 3)",
+   "x": 0.8,
+   "ref": 0.3381816031250626,
+   "escala": 1.0
+  },
+  {
+   "expr": "(atan(((2.15 + 0.969) + (x / 1.362))) * ((atan((-2.743)) ^ 2) - (x * (-0.172))))",
+   "x": 0.8,
+   "ref": 2.129462525413326,
+   "escala": 3.7063715124816445
+  },
+  {
+   "expr": "tanh((((-0.068) ^ 2) ^ 3))",
+   "x": 0.8,
+   "ref": 9.886748262399968e-08,
+   "escala": 1.0
+  },
+  {
+   "expr": "((exp((-1.115)) - (0.775 ^ 3)) ^ 3)",
+   "x": 0.8,
+   "ref": -0.0026035303891619203,
+   "escala": 1.115
+  },
+  {
+   "expr": "((atan((-2.472)) + sqrt(abs(((-2.337) * (-2.354))))) - (atan(((-2.617) / 1.821)) + sqrt(abs((2.582 - 2.675)))))",
+   "x": 0.8,
+   "ref": 1.8170065240968574,
+   "escala": 5.501298
+  },
+  {
+   "expr": "sin(((-(x + (-0.391))) + ((x * x) / sqrt(abs(x)))))",
+   "x": 0.8,
+   "ref": 0.3017634139378659,
+   "escala": 1.0
+  },
+  {
+   "expr": "exp((((x + x) - x) / (((-1.626) * 2.451) - (x ^ 2))))",
+   "x": 0.8,
+   "ref": 0.8411706035838133,
+   "escala": 4.625326
+  },
+  {
+   "expr": "cos(((((-1.971) + 1.738) * x) + 0.593))",
+   "x": 0.8,
+   "ref": 0.9184707909673475,
+   "escala": 1.971
+  },
+  {
+   "expr": "(cos(((-x) * (-2.751))) / ((-1.946) - ((-(-1.794)) / (x * (-0.646)))))",
+   "x": 0.8,
+   "ref": -0.3862346364350693,
+   "escala": 3.471362229102167
+  },
+  {
+   "expr": "((atan((x ^ 3)) + ((-x) + x)) ^ 3)",
+   "x": 0.8,
+   "ref": 0.1059590908839008,
+   "escala": 1.0
+  },
+  {
+   "expr": "tanh((-exp(cos((-1.049)))))",
+   "x": 0.8,
+   "ref": -0.9283271886022058,
+   "escala": 1.6461483440929592
+  },
+  {
+   "expr": "(((-atan(x)) * x) - x)",
+   "x": 0.8,
+   "ref": -1.3397927537788423,
+   "escala": 1.3397927537788423
+  },
+  {
+   "expr": "(exp((x + (x - x))) * (-(-((-1.258) / x))))",
+   "x": 0.8,
+   "ref": -3.499663110054405,
+   "escala": 3.499663110054405
+  },
+  {
+   "expr": "(atan(((-0.092) + (2.335 ^ 2))) * sqrt(abs(exp((0.469 + (-0.825))))))",
+   "x": 0.8,
+   "ref": 1.1603011977727797,
+   "escala": 5.452225
+  },
+  {
+   "expr": "(-0.996)",
+   "x": 0.8,
+   "ref": -0.996,
+   "escala": 1.0
+  },
+  {
+   "expr": "((0.834 - ((x * (-1.815)) * x)) / (-(atan(0.596) ^ 2)))",
+   "x": 0.8,
+   "ref": -6.908121637214184,
+   "escala": 6.908121637214184
+  },
+  {
+   "expr": "(((tanh((-0.669)) + atan(x)) / sqrt(abs((1.461 + (-2.8))))) - sqrt(abs((-(-1.1)))))",
+   "x": 0.8,
+   "ref": -0.9706693573823122,
+   "escala": 2.8
+  },
+  {
+   "expr": "((((-(-1.38)) / (x * 1.56)) - ((-2.348) / ((-1.791) ^ 2))) - (atan((2.784 ^ 2)) + ((-2.612) - exp(x))))",
+   "x": 0.8,
+   "ref": 5.232819306036683,
+   "escala": 7.750656
+  },
+  {
+   "expr": "atan(((2.605 / ((-1.609) + (-1.511))) ^ 2))",
+   "x": 0.8,
+   "ref": 0.6087890844600578,
+   "escala": 3.12
+  },
+  {
+   "expr": "(((0.984 * (-x)) + x) - ((cos((-1.762)) / (-(-0.272))) ^ 2))",
+   "x": 0.8,
+   "ref": -0.4753527666325487,
+   "escala": 1.762
+  },
+  {
+   "expr": "exp((-2.029))",
+   "x": 0.8,
+   "ref": 0.13146692235929688,
+   "escala": 2.029
+  },
+  {
+   "expr": "(((sqrt(abs(0.162)) ^ 2) - tanh(((-2.883) + 1.487))) - (x + ((2.29 + 0.435) / ((-0.725) * 1.685))))",
+   "x": 0.8,
+   "ref": 2.4771193943208485,
+   "escala": 2.883
+  },
+  {
+   "expr": "tanh(((sin(x) ^ 2) - ((0.563 * x) + tanh((-0.769)))))",
+   "x": 0.8,
+   "ref": 0.6110199488723074,
+   "escala": 1.0
+  },
+  {
+   "expr": "exp(atan((-2.737)))",
+   "x": 0.8,
+   "ref": 0.29508237902995005,
+   "escala": 2.737
+  },
+  {
+   "expr": "((tanh((0.881 / x)) - x) / x)",
+   "x": 0.8,
+   "ref": 0.0011844679247909964,
+   "escala": 1.1012499999999998
+  },
+  {
+   "expr": "((tanh((-x)) * (((-2.651) * 1.253) ^ 2)) * (atan(((-1.413) + 0.357)) / sqrt(abs((-1.316)))))",
+   "x": 0.8,
+   "ref": 5.190126979390202,
+   "escala": 11.033710820209
+  },
+  {
+   "expr": "(-(-1.318))",
+   "x": 0.8,
+   "ref": 1.318,
+   "escala": 1.318
+  },
+  {
+   "expr": "((-0.72) / (-(x - ((-1.811) ^ 3))))",
+   "x": 0.8,
+   "ref": 0.10683166649791986,
+   "escala": 6.739574731
+  },
+  {
+   "expr": "(atan((((-1.122) / (-1.078)) + cos((-1.782)))) * ((sin(2.609) + (-2.936)) * (exp(x) ^ 3)))",
+   "x": 0.8,
+   "ref": -18.56187432096817,
+   "escala": 26.76682302085537
+  },
+  {
+   "expr": "(atan(2.15) * x)",
+   "x": 0.8,
+   "ref": 0.9083544413140754,
+   "escala": 2.15
+  },
+  {
+   "expr": "(exp((-(0.912 - 2.981))) * (((x + 1.197) * cos(x)) * (-tanh((-2.37)))))",
+   "x": 0.8,
+   "ref": 10.82412641947557,
+   "escala": 10.82412641947557
+  },
+  {
+   "expr": "exp(((((-2.528) - 0.016) - (-(-2.52))) * exp((1.254 / x))))",
+   "x": 0.8,
+   "ref": 2.8529277107437853e-11,
+   "escala": 24.280090289003898
+  },
+  {
+   "expr": "((x - cos((x - (-1.291)))) - (-1.286))",
+   "x": 0.8,
+   "ref": 2.583056879050307,
+   "escala": 2.583056879050307
+  },
+  {
+   "expr": "cos(((atan(x) / (2.301 / 2.289)) * exp(((-2.321) + x))))",
+   "x": 0.8,
+   "ref": 0.9892650479375908,
+   "escala": 2.321
+  },
+  {
+   "expr": "(((x - exp(2.443)) * ((x + 2.381) / x)) ^ 2)",
+   "x": 0.8,
+   "ref": 1812.6938734640019,
+   "escala": 1812.6938734640019
+  },
+  {
+   "expr": "((((x ^ 3) - exp(0.65)) / ((-2.093) ^ 3)) ^ 3)",
+   "x": 0.8,
+   "ref": 0.0035871711434751637,
+   "escala": 9.168698357
+  },
+  {
+   "expr": "exp(((exp(x) - 2.297) + ((0.546 ^ 3) ^ 3)))",
+   "x": 0.8,
+   "ref": 0.9350581818307561,
+   "escala": 2.297
+  },
+  {
+   "expr": "((sin((x ^ 3)) - (-(1.411 * 2.986))) + (-(cos(x) + atan((-0.224)))))",
+   "x": 0.8,
+   "ref": 4.226823473389864,
+   "escala": 4.7031677583803715
+  },
+  {
+   "expr": "((1.631 + (-0.222)) ^ 2)",
+   "x": 0.8,
+   "ref": 1.985281,
+   "escala": 1.985281
+  },
+  {
+   "expr": "(sin(((0.929 ^ 2) - (x + 1.001))) * sin((-2.686)))",
+   "x": 0.8,
+   "ref": 0.3547908122563611,
+   "escala": 2.686
+  },
+  {
+   "expr": "(((((-1.222) + (-0.04)) * (-x)) ^ 2) + (x - (exp(0.833) + (0.595 + x))))",
+   "x": 0.8,
+   "ref": -1.8759168667469854,
+   "escala": 3.6952090267469857
+  },
+  {
+   "expr": "tanh(((((-2.693) ^ 2) - ((-1.318) * 0.729)) - (-(x * x))))",
+   "x": 0.8,
+   "ref": 0.9999999591351207,
+   "escala": 8.853071
+  },
+  {
+   "expr": "exp(cos((((-0.707) ^ 2) ^ 3)))",
+   "x": 0.8,
+   "ref": 2.697193467772585,
+   "escala": 2.697193467772585
+  },
+  {
+   "expr": "((2.905 / ((2.547 * (-0.504)) + ((-1.549) - x))) / ((-((-1.306) / x)) / x))",
+   "x": 0.8,
+   "ref": -0.3918815656476593,
+   "escala": 3.632688
+  },
+  {
+   "expr": "((2.083 ^ 2) * (((-x) + ((-2.502) / x)) / ((x / 1.672) ^ 2)))",
+   "x": 0.8,
+   "ref": -74.43673333813474,
+   "escala": 74.43673333813474
+  },
+  {
+   "expr": "((-1.031) * (x / sqrt(abs((-1.427)))))",
+   "x": 0.8,
+   "ref": -0.6904570457495729,
+   "escala": 1.427
+  },
+  {
+   "expr": "cos((-((x ^ 2) * sin(0.22))))",
+   "x": 0.8,
+   "ref": 0.9902624149064463,
+   "escala": 1.0
+  },
+  {
+   "expr": "exp(((-1.905) / (-sqrt(abs((-2.825))))))",
+   "x": 0.8,
+   "ref": 3.1062202814379964,
+   "escala": 3.1062202814379964
+  },
+  {
+   "expr": "(((-(x * 0.477)) - sin((-2.567))) ^ 2)",
+   "x": 0.8,
+   "ref": 0.026209312236583095,
+   "escala": 2.567
+  },
+  {
+   "expr": "exp((((x / x) * ((-1.063) * 2.193)) * atan((2.916 + x))))",
+   "x": 0.8,
+   "ref": 0.047408040427951985,
+   "escala": 3.716
+  },
+  {
+   "expr": "((-2.021) ^ 2)",
+   "x": 0.8,
+   "ref": 4.084441,
+   "escala": 4.084441
+  },
+  {
+   "expr": "((2.202 + ((1.072 / x) * (-2.655))) - ((exp((-2.503)) - x) * (x - (x + (-2.695)))))",
+   "x": 0.8,
+   "ref": 0.5797435914313861,
+   "escala": 3.5576999999999996
+  },
+  {
+   "expr": "((((x * (-2.754)) ^ 3) + (-(-1.007))) - ((-cos((-1.0))) ^ 2))",
+   "x": 0.8,
+   "ref": -9.97945819849443,
+   "escala": 10.694531616768002
+  },
+  {
+   "expr": "((0.574 - (exp((-2.195)) + 1.477)) + atan((-(2.49 ^ 2))))",
+   "x": 0.8,
+   "ref": -2.4252443005986897,
+   "escala": 6.2001
+  },
+  {
+   "expr": "(-0.273)",
+   "x": 0.8,
+   "ref": -0.273,
+   "escala": 1.0
+  },
+  {
+   "expr": "((cos(x) * (((-1.328) * (-0.829)) - (x * 1.061))) - cos(exp(cos(2.715))))",
+   "x": 0.8,
+   "ref": -0.7444869988547118,
+   "escala": 2.715
+  },
+  {
+   "expr": "(1.042 ^ 3)",
+   "x": 0.8,
+   "ref": 1.131366088,
+   "escala": 1.131366088
+  },
+  {
+   "expr": "(((-((-1.18) + 0.678)) * ((-1.761) - ((-0.524) * (-2.14)))) * sin((cos((-0.39)) + (0.609 / x))))",
+   "x": 0.8,
+   "ref": -1.437327018140498,
+   "escala": 2.88236
+  },
+  {
+   "expr": "((((-0.293) - 0.509) / sqrt(abs(2.107))) / x)",
+   "x": 0.8,
+   "ref": -0.6906406131797688,
+   "escala": 2.107
+  },
+  {
+   "expr": "(x * ((((-2.14) ^ 2) - sin((-1.307))) - (cos(x) + ((-2.862) ^ 3))))",
+   "x": 0.8,
+   "ref": 22.63285461879942,
+   "escala": 28.291068273499274
+  },
+  {
+   "expr": "((((x ^ 2) - sqrt(abs((-1.912)))) + tanh(0.204)) ^ 3)",
+   "x": 0.8,
+   "ref": -0.15881014804203147,
+   "escala": 1.912
+  },
+  {
+   "expr": "((-2.027) / (exp(((-0.584) / x)) * cos(0.375)))",
+   "x": 0.8,
+   "ref": -4.520315892857687,
+   "escala": 4.520315892857687
+  },
+  {
+   "expr": "(((((-1.84) / 2.92) * cos(1.208)) + (((-0.217) ^ 3) - ((-1.212) * 0.5))) - (-(-2.076)))",
+   "x": 0.8,
+   "ref": -1.7038475813982683,
+   "escala": 2.92
+  },
+  {
+   "expr": "(cos((((-1.649) ^ 2) * (0.822 / x))) - (((-0.487) + tanh((-1.675))) ^ 3))",
+   "x": 0.8,
+   "ref": 1.9183214866263538,
+   "escala": 2.8585098063192493
+  },
+  {
+   "expr": "(exp(((x / (-2.939)) * ((-0.457) * (-2.428)))) / (atan(sin(x)) ^ 2))",
+   "x": 0.8,
+   "ref": 1.909225859602108,
+   "escala": 2.939
+  },
+  {
+   "expr": "tanh((x / atan(2.379)))",
+   "x": 0.8,
+   "ref": 0.5928728057604438,
+   "escala": 2.379
+  },
+  {
+   "expr": "((-2.384) / (-1.926))",
+   "x": 0.8,
+   "ref": 1.2377985462097612,
+   "escala": 2.384
+  },
+  {
+   "expr": "(sin(sin(((-1.751) - (-0.433)))) + (-(cos(x) * (-0.099))))",
+   "x": 0.8,
+   "ref": -0.7549024029041264,
+   "escala": 1.751
+  },
+  {
+   "expr": "(-((((-0.53) - (-1.95)) + (1.074 ^ 3)) / (-1.07)))",
+   "x": 0.8,
+   "ref": 2.484890863551402,
+   "escala": 2.658833224
+  },
+  {
+   "expr": "((-((2.115 + x) / (x + (-1.067)))) ^ 3)",
+   "x": 0.8,
+   "ref": 1301.3133740107203,
+   "escala": 1301.3133740107203
+  },
+  {
+   "expr": "((-0.508) * ((-(-(-1.092))) ^ 3))",
+   "x": 0.8,
+   "ref": 0.661502709504,
+   "escala": 1.302170688
+  },
+  {
+   "expr": "tanh(sqrt(abs((((-2.943) / x) * cos((-0.513))))))",
+   "x": 0.8,
+   "ref": 0.9457931804257115,
+   "escala": 3.67875
+  },
+  {
+   "expr": "atan(((exp(1.347) * (x / (-2.4))) ^ 2))",
+   "x": 0.8,
+   "ref": 1.0241578310482733,
+   "escala": 3.8458705951743677
+  },
+  {
+   "expr": "tanh(((-(x + 0.36)) + (exp(x) * (-2.863))))",
+   "x": 0.8,
+   "ref": -0.9999994258071165,
+   "escala": 7.531723678273935
+  },
+  {
+   "expr": "((-sin((2.986 + (-1.029)))) + (atan((-(-2.551))) * ((1.719 * x) ^ 2)))",
+   "x": 0.8,
+   "ref": 1.3377742485337456,
+   "escala": 2.986
+  },
+  {
+   "expr": "sin((((x + x) ^ 2) - (-atan(2.329))))",
+   "x": 0.8,
+   "ref": -0.5510637022614001,
+   "escala": 3.7252310701666254
+  },
+  {
+   "expr": "(1.978 + (-x))",
+   "x": 0.8,
+   "ref": 1.178,
+   "escala": 1.978
+  },
+  {
+   "expr": "(-(-(x * (2.483 / (-0.82)))))",
+   "x": 0.8,
+   "ref": -2.422439024390244,
+   "escala": 3.0280487804878047
+  },
+  {
+   "expr": "(((-2.073) ^ 2) / (-sin((-1.838))))",
+   "x": 0.8,
+   "ref": 4.455439190219899,
+   "escala": 4.455439190219899
+  },
+  {
+   "expr": "((-2.936) / (((1.669 * x) ^ 2) + ((-2.792) - x)))",
+   "x": 0.8,
+   "ref": 1.6227799750896643,
+   "escala": 3.592
+  },
+  {
+   "expr": "((((x - x) + 2.015) / 0.812) * (tanh(((-0.082) - x)) / (1.71 ^ 2)))",
+   "x": 0.8,
+   "ref": -0.6003493456978419,
+   "escala": 2.9241
+  },
+  {
+   "expr": "((-((x + (-0.672)) / sqrt(abs(2.576)))) - (((x ^ 3) + sqrt(abs((-1.984)))) ^ 3))",
+   "x": 0.8,
+   "ref": -7.1636720019390525,
+   "escala": 7.1636720019390525
+  },
+  {
+   "expr": "cos((-(sqrt(abs((-1.802))) + (0.503 - (-1.498)))))",
+   "x": 0.8,
+   "ref": -0.979708732024307,
+   "escala": 3.3433859355639868
+  },
+  {
+   "expr": "(tanh((tanh(1.18) ^ 2)) * sin(tanh(x)))",
+   "x": 0.8,
+   "ref": 0.36642228782847064,
+   "escala": 1.18
+  },
+  {
+   "expr": "exp((sin((-1.606)) ^ 2))",
+   "x": 0.8,
+   "ref": 2.7149165418462693,
+   "escala": 2.7149165418462693
+  },
+  {
+   "expr": "((-x) / sqrt(abs(cos((2.954 / 1.207)))))",
+   "x": 0.8,
+   "ref": -0.9125357943758134,
+   "escala": 2.954
+  },
+  {
+   "expr": "((x - ((2.461 ^ 2) / ((-1.386) ^ 2))) - (((2.516 / 1.584) + (2.867 - (-1.215))) - ((-0.477) + (2.174 * 0.269))))",
+   "x": 0.8,
+   "ref": -7.915380342917945,
+   "escala": 7.915380342917945
+  },
+  {
+   "expr": "(tanh((-sin(2.592))) + (((x * x) + (-(-1.185))) + (((-1.42) - x) / (2.886 * (-1.937)))))",
+   "x": 0.8,
+   "ref": 1.7426208728542847,
+   "escala": 5.590182
+  },
+  {
+   "expr": "(2.468 * (cos(((-0.016) - (-1.703))) ^ 2))",
+   "x": 0.8,
+   "ref": 0.033176394413773146,
+   "escala": 2.468
+  },
+  {
+   "expr": "((2.292 + (-cos(x))) + (-2.51))",
+   "x": 0.8,
+   "ref": -0.9147067093471654,
+   "escala": 2.51
+  },
+  {
+   "expr": "((-(-0.62)) ^ 3)",
+   "x": 0.8,
+   "ref": 0.238328,
+   "escala": 1.0
+  },
+  {
+   "expr": "(sin((x / (-(-1.563)))) + sqrt(abs(((1.885 ^ 2) / ((-2.344) - x)))))",
+   "x": 0.8,
+   "ref": 1.552869096777886,
+   "escala": 3.553225
+  },
+  {
+   "expr": "(-(-0.365))",
+   "x": 0.8,
+   "ref": 0.365,
+   "escala": 1.0
+  },
+  {
+   "expr": "cos((cos((x ^ 3)) / ((x ^ 2) ^ 3)))",
+   "x": 0.8,
+   "ref": -0.9831320936131458,
+   "escala": 3.325524934060877
+  },
+  {
+   "expr": "sqrt(abs(tanh(tanh((x * 0.442)))))",
+   "x": 0.8,
+   "ref": 0.5719164232649844,
+   "escala": 1.0
+  },
+  {
+   "expr": "sin((((1.956 * 2.741) / ((-0.039) + x)) - (cos(x) - 0.503)))",
+   "x": 0.8,
+   "ref": 0.5382054375792439,
+   "escala": 7.045198423127464
+  },
+  {
+   "expr": "(atan(x) + exp(x))",
+   "x": 0.8,
+   "ref": 2.9002818707160203,
+   "escala": 2.9002818707160203
+  },
+  {
+   "expr": "(sin((sin(x) + (-x))) - ((sin((-0.886)) - (-2.809)) + 0.111))",
+   "x": 0.8,
+   "ref": -2.228001975120968,
+   "escala": 2.809
+  },
+  {
+   "expr": "sin((((-(-1.613)) * (-1.458)) ^ 2))",
+   "x": 0.8,
+   "ref": -0.6834209043373252,
+   "escala": 5.530746876516
+  },
+  {
+   "expr": "((((-2.587) - (1.628 + x)) * 0.082) / ((-1.692) ^ 2))",
+   "x": 0.8,
+   "ref": -0.143642869518077,
+   "escala": 5.015
+  },
+  {
+   "expr": "(-(((1.875 + 2.696) - (2.93 / (-0.953))) - ((-x) ^ 3)))",
+   "x": 0.8,
+   "ref": -8.157501573976916,
+   "escala": 8.157501573976916
+  },
+  {
+   "expr": "((sqrt(abs((1.141 + x))) ^ 3) - (sin(sin(0.561)) / (x ^ 2)))",
+   "x": 0.8,
+   "ref": 1.9115616290499442,
+   "escala": 2.7041968532264806
+  },
+  {
+   "expr": "tanh((cos((x / 1.377)) - (-(2.579 ^ 2))))",
+   "x": 0.8,
+   "ref": 0.999999372293442,
+   "escala": 7.487169955412229
+  },
+  {
+   "expr": "(((-(-2.935)) - ((x + 2.662) * ((-1.842) - (-0.042)))) ^ 2)",
+   "x": 0.8,
+   "ref": 84.02655556,
+   "escala": 84.02655556
+  },
+  {
+   "expr": "(-0.314)",
+   "x": 0.8,
+   "ref": -0.314,
+   "escala": 1.0
+  },
+  {
+   "expr": "exp(((atan(0.702) / exp((-0.241))) - (x ^ 2)))",
+   "x": 0.8,
+   "ref": 1.148972556610458,
+   "escala": 1.148972556610458
+  },
+  {
+   "expr": "(-0.627)",
+   "x": 0.8,
+   "ref": -0.627,
+   "escala": 1.0
+  },
+  {
+   "expr": "(sin((2.811 ^ 2)) * ((exp((-2.723)) + ((-0.924) ^ 2)) * ((-2.411) / (x / (-1.19)))))",
+   "x": 0.8,
+   "ref": 3.293736430970199,
+   "escala": 7.901721
+  },
+  {
+   "expr": "((-0.287) / (-0.609))",
+   "x": 0.8,
+   "ref": 0.47126436781609193,
+   "escala": 1.0
+  },
+  {
+   "expr": "(-(-((1.466 + (-2.713)) + (x - 2.747))))",
+   "x": 0.8,
+   "ref": -3.194,
+   "escala": 3.194
+  },
+  {
+   "expr": "tanh((((2.114 - (-2.827)) / exp(0.752)) + (x ^ 2)))",
+   "x": 0.8,
+   "ref": 0.9947424220340557,
+   "escala": 4.941
+  },
+  {
+   "expr": "(-(((x / x) + (-0.135)) * ((x - x) * (x + (-2.173)))))",
+   "x": 0.8,
+   "ref": 0.0,
+   "escala": 2.173
+  },
+  {
+   "expr": "(1.239 + (((x + (-0.36)) - x) * (((-1.513) + x) / (-2.729))))",
+   "x": 0.8,
+   "ref": 1.1449435690729204,
+   "escala": 2.729
+  },
+  {
+   "expr": "atan(((exp(x) * (0.923 / 1.819)) ^ 3))",
+   "x": 0.8,
+   "ref": 0.963863970785356,
+   "escala": 2.225540928492468
+  },
+  {
+   "expr": "(-((x + tanh(1.633)) + tanh((-1.962))))",
+   "x": 0.8,
+   "ref": -0.7652454757905662,
+   "escala": 1.962
+  },
+  {
+   "expr": "(((sqrt(abs(x)) / (x ^ 2)) * (sqrt(abs(0.669)) * cos(1.306))) - ((-atan(2.747)) - (-tanh(1.354))))",
+   "x": 0.8,
+   "ref": 0.645840056038418,
+   "escala": 2.747
+  },
+  {
+   "expr": "(atan((2.946 * atan(2.092))) * sin((x - 2.39)))",
+   "x": 0.8,
+   "ref": -1.2774938155868227,
+   "escala": 3.3139370422331296
+  },
+  {
+   "expr": "((exp((x + 0.903)) - tanh(tanh((-1.784)))) + sqrt(abs(((2.162 / (-1.761)) / (1.201 - (-0.703))))))",
+   "x": 0.8,
+   "ref": 7.03095980879835,
+   "escala": 7.03095980879835
+  },
+  {
+   "expr": "((((-1.216) + atan(0.93)) - (-(2.715 * x))) * x)",
+   "x": 0.8,
+   "ref": 1.3641156996848138,
+   "escala": 2.715
+  },
+  {
+   "expr": "(exp(exp((-1.784))) ^ 2)",
+   "x": 0.8,
+   "ref": 1.399240912161089,
+   "escala": 1.784
+  },
+  {
+   "expr": "sin(1.923)",
+   "x": 0.8,
+   "ref": 0.9386147978700847,
+   "escala": 1.923
+  },
+  {
+   "expr": "(((sin((-1.062)) - (-x)) ^ 3) * (atan((x - (-2.255))) - ((-1.335) ^ 3)))",
+   "x": 0.8,
+   "ref": -0.001432925610816057,
+   "escala": 3.6337268176672315
+  },
+  {
+   "expr": "atan((-(x / (x * 1.782))))",
+   "x": 0.8,
+   "ref": -0.5113764514868512,
+   "escala": 1.782
+  },
+  {
+   "expr": "(exp(((0.6 / x) * (x ^ 3))) * ((x ^ 3) ^ 3))",
+   "x": 0.8,
+   "ref": 0.19705114555611322,
+   "escala": 1.4681454416819895
+  },
+  {
+   "expr": "(-1.087)",
+   "x": 0.8,
+   "ref": -1.087,
+   "escala": 1.087
+  },
+  {
+   "expr": "(-(sin(exp((-2.362))) - (-sin((-1.952)))))",
+   "x": 0.8,
+   "ref": 0.8341253188206319,
+   "escala": 2.362
+  },
+  {
+   "expr": "exp((((-2.806) + ((-0.615) * 1.086)) - exp(sin(x))))",
+   "x": 0.8,
+   "ref": 0.003994253202959678,
+   "escala": 5.522898650164274
+  },
+  {
+   "expr": "atan(cos((x * (1.917 ^ 2))))",
+   "x": 0.8,
+   "ref": -0.7751603325274639,
+   "escala": 3.674889
+  },
+  {
+   "expr": "(-((0.582 * (2.514 ^ 2)) / (-cos(0.293))))",
+   "x": 0.8,
+   "ref": 3.842097714159466,
+   "escala": 6.320196
+  },
+  {
+   "expr": "((exp((1.509 / 1.078)) ^ 3) * sqrt(abs(x)))",
+   "x": 0.8,
+   "ref": 59.6128788057159,
+   "escala": 66.64922467201862
+  },
+  {
+   "expr": "((1.506 * (cos(1.463) - x)) + (((-0.13) - (x ^ 3)) + tanh(x)))",
+   "x": 0.8,
+   "ref": -1.0207361811844131,
+   "escala": 1.506
+  },
+  {
+   "expr": "((exp(1.438) * cos((-x))) / tanh((cos(0.729) / ((-2.589) * x))))",
+   "x": 0.8,
+   "ref": -8.498949901714749,
+   "escala": 8.498949901714749
+  },
+  {
+   "expr": "(-1.139)",
+   "x": 0.8,
+   "ref": -1.139,
+   "escala": 1.139
+  },
+  {
+   "expr": "(((-(x / (-1.034))) ^ 3) ^ 2)",
+   "x": 0.8,
+   "ref": 0.21449476116131802,
+   "escala": 1.034
+  },
+  {
+   "expr": "(0.601 ^ 3)",
+   "x": 0.8,
+   "ref": 0.217081801,
+   "escala": 1.0
+  },
+  {
+   "expr": "(x + (((-x) + ((-2.357) ^ 3)) - (-2.691)))",
+   "x": 0.8,
+   "ref": -10.403193293,
+   "escala": 13.894193293
+  },
+  {
+   "expr": "(((atan(2.449) - (-2.196)) - ((x - (-0.002)) ^ 2)) / (-0.448))",
+   "x": 0.8,
+   "ref": -6.10697693056503,
+   "escala": 6.10697693056503
+  },
+  {
+   "expr": "((((0.534 * 2.273) - (-2.189)) * ((0.835 * x) + x)) * x)",
+   "x": 0.8,
+   "ref": 3.9962271808000005,
+   "escala": 4.9952839760000005
+  },
+  {
+   "expr": "((-2.629) / ((-(x ^ 3)) + x))",
+   "x": 0.8,
+   "ref": -9.128472222222223,
+   "escala": 9.128472222222223
+  },
+  {
+   "expr": "(-sqrt(abs(x)))",
+   "x": 0.8,
+   "ref": -0.8944271909999159,
+   "escala": 1.0
+  },
+  {
+   "expr": "(x * ((exp((-3.0)) / x) + atan((x + (-2.698)))))",
+   "x": 0.8,
+   "ref": -0.8189202919513583,
+   "escala": 3.0
+  },
+  {
+   "expr": "((((-0.44) / atan(2.435)) + (0.944 - (-1.594))) - (((0.138 + 2.627) + (x / (-2.973))) * atan((x * 0.661))))",
+   "x": 0.8,
+   "ref": 0.9514074881967616,
+   "escala": 2.973
+  },
+  {
+   "expr": "((tanh(x) + (sin((-1.953)) * (x ^ 3))) + ((x ^ 2) / (0.972 ^ 2)))",
+   "x": 0.8,
+   "ref": 0.8663836457487168,
+   "escala": 1.953
+  },
+  {
+   "expr": "tanh(sin(((-0.775) + (x + (-2.276)))))",
+   "x": 0.8,
+   "ref": -0.6512375453998739,
+   "escala": 2.276
+  },
+  {
+   "expr": "(-(-2.171))",
+   "x": 0.8,
+   "ref": 2.171,
+   "escala": 2.171
+  },
+  {
+   "expr": "((exp(((-2.874) + 2.256)) * (x - ((-0.038) + 1.383))) / (((2.284 * (-0.718)) / 0.617) / (1.514 * (1.295 - x))))",
+   "x": 0.8,
+   "ref": 0.0828320112791438,
+   "escala": 3.5465354533843345
+  },
+  {
+   "expr": "((1.898 + atan(((-1.101) + x))) * (sqrt(abs((-0.862))) + ((-2.912) + ((-2.123) + 0.961))))",
+   "x": 0.8,
+   "ref": -5.050593726362692,
+   "escala": 5.050593726362692
+  },
+  {
+   "expr": "(-(((0.358 - x) - ((-1.987) + x)) ^ 3))",
+   "x": 0.8,
+   "ref": -0.41349362499999986,
+   "escala": 1.987
+  },
+  {
+   "expr": "(sqrt(abs((-1.693))) + (((1.733 ^ 2) - cos(x)) - (sqrt(abs((-0.149))) - ((-2.912) - x))))",
+   "x": 0.8,
+   "ref": -0.49026955611360834,
+   "escala": 4.0980051813123755
+  },
+  {
+   "expr": "(((x ^ 2) ^ 2) * cos(sqrt(abs(((-2.806) / 1.027)))))",
+   "x": 0.8,
+   "ref": -0.033610587982991075,
+   "escala": 2.806
+  },
+  {
+   "expr": "(((x * ((-0.78) / x)) + (1.88 ^ 3)) - 2.146)",
+   "x": 0.8,
+   "ref": 3.718672,
+   "escala": 6.644672
+  },
+  {
+   "expr": "exp((x / ((2.177 / (-2.796)) ^ 3)))",
+   "x": 0.8,
+   "ref": 0.18363040177568848,
+   "escala": 2.796
+  },
+  {
+   "expr": "(exp(((0.73 + 2.784) + sin((-0.051)))) * sin(x))",
+   "x": 0.8,
+   "ref": 22.893183076264386,
+   "escala": 31.913276219008146
+  },
+  {
+   "expr": "(-((((-1.278) * x) - 1.925) - sin(((-1.768) ^ 3))))",
+   "x": 0.8,
+   "ref": 3.633946443624022,
+   "escala": 5.526456832
+  },
+  {
+   "expr": "(-sin((-1.678)))",
+   "x": 0.8,
+   "ref": 0.9942591874714983,
+   "escala": 1.678
+  },
+  {
+   "expr": "((cos((x / (-0.722))) + ((1.482 * (-2.904)) + x)) + ((-sqrt(abs(2.821))) + ((0.68 + (-1.784)) / (0.837 ^ 2))))",
+   "x": 0.8,
+   "ref": -6.312750909133117,
+   "escala": 6.312750909133117
+  },
+  {
+   "expr": "((-2.838) + (0.077 * ((-x) - (-0.111))))",
+   "x": 0.8,
+   "ref": -2.891053,
+   "escala": 2.891053
+  },
+  {
+   "expr": "(((((-1.75) / x) / ((-1.727) - (-0.257))) - sin((-(-1.694)))) * ((-(-1.813)) ^ 3))",
+   "x": 0.8,
+   "ref": 2.9538648176083218,
+   "escala": 5.959274797
+  },
+  {
+   "expr": "((-2.144) ^ 3)",
+   "x": 0.8,
+   "ref": -9.855401984,
+   "escala": 9.855401984
+  },
+  {
+   "expr": "(-((-(x - (-0.079))) + ((-x) - tanh((-1.719)))))",
+   "x": 0.8,
+   "ref": 0.7412574942497808,
+   "escala": 1.719
+  },
+  {
+   "expr": "(((((-2.392) + (-1.046)) ^ 2) / 0.271) * (x - ((x + x) + (2.003 ^ 3))))",
+   "x": 0.8,
+   "ref": -385.390332748014,
+   "escala": 385.390332748014
+  },
+  {
+   "expr": "(-(((x ^ 2) * (-1.203)) / (-2.558)))",
+   "x": 0.8,
+   "ref": -0.30098514464425336,
+   "escala": 2.558
+  },
+  {
+   "expr": "(((-0.236) - ((-1.567) / (x * (-0.502)))) / ((-2.919) - 1.907))",
+   "x": 0.8,
+   "ref": 0.8574165831493751,
+   "escala": 4.826
+  },
+  {
+   "expr": "((-0.814) - ((sqrt(abs(1.22)) / (x + 1.995)) - exp(atan((-0.882)))))",
+   "x": 0.8,
+   "ref": -0.7237823237745216,
+   "escala": 2.795
+  },
+  {
+   "expr": "cos(exp(exp(((-2.154) * x))))",
+   "x": 0.8,
+   "ref": 0.3666266107486188,
+   "escala": 2.154
+  },
+  {
+   "expr": "exp(((-(x + x)) ^ 2))",
+   "x": 0.8,
+   "ref": 12.93581731554308,
+   "escala": 12.93581731554308
+  },
+  {
+   "expr": "(-((2.302 ^ 3) / (sqrt(abs((-1.187))) - (0.321 ^ 3))))",
+   "x": 0.8,
+   "ref": -11.547280055687814,
+   "escala": 12.198767608
+  },
+  {
+   "expr": "((-2.993) + atan(((2.094 * (-1.386)) + exp(1.752))))",
+   "x": 0.8,
+   "ref": -1.758149212538298,
+   "escala": 5.766123398239736
+  },
+  {
+   "expr": "(((-((-2.72) - (-1.194))) - ((-2.153) / x)) - (sqrt(abs(((-0.219) + (-1.367)))) + (exp(2.87) / ((-0.633) - (-2.822)))))",
+   "x": 0.8,
+   "ref": -5.0992269338587235,
+   "escala": 17.63701819983732
+  },
+  {
+   "expr": "((((0.75 - x) * (x * 1.664)) * ((-1.22) - (-(-1.118)))) - sqrt(abs((-(-0.22)))))",
+   "x": 0.8,
+   "ref": -0.3134242959823428,
+   "escala": 2.338
+  },
+  {
+   "expr": "(((exp(x) * exp((-1.885))) * cos(x)) - (tanh(sqrt(abs((-2.906)))) + ((x ^ 3) ^ 3)))",
+   "x": 0.8,
+   "ref": -0.8347932516163931,
+   "escala": 2.906
+  },
+  {
+   "expr": "(((x ^ 3) + cos(((-2.86) / (-1.627)))) - (((-0.015) * x) + (sqrt(abs((-0.574))) / tanh((-2.662)))))",
+   "x": 0.8,
+   "ref": 1.1030966970491993,
+   "escala": 2.86
+  },
+  {
+   "expr": "(((0.062 - x) * (((-1.616) - (-1.316)) + (x / x))) * sin(((0.959 * (-2.602)) + cos(2.729))))",
+   "x": 0.8,
+   "ref": -0.1376986765599422,
+   "escala": 3.4114022856954866
+  },
+  {
+   "expr": "((cos(((-0.272) * x)) - (((-0.665) * 1.783) ^ 3)) ^ 3)",
+   "x": 0.8,
+   "ref": 18.46997258698183,
+   "escala": 18.46997258698183
+  },
+  {
+   "expr": "(-2.128)",
+   "x": 0.8,
+   "ref": -2.128,
+   "escala": 2.128
+  },
+  {
+   "expr": "(tanh((sin(x) + 1.629)) / x)",
+   "x": 0.8,
+   "ref": 1.2273034316321405,
+   "escala": 2.3463560908995227
+  },
+  {
+   "expr": "(exp(2.293) / 0.31)",
+   "x": 0.8,
+   "ref": 31.950345083570436,
+   "escala": 31.950345083570436
+  },
+  {
+   "expr": "atan((-(-(x * 2.138))))",
+   "x": 0.8,
+   "ref": 1.0417336789576037,
+   "escala": 2.138
+  },
+  {
+   "expr": "((2.334 - (-sqrt(abs(0.238)))) * x)",
+   "x": 0.8,
+   "ref": 2.257481949364815,
+   "escala": 2.8218524367060187
+  },
+  {
+   "expr": "(x * (sqrt(abs(0.105)) * (-atan(1.967))))",
+   "x": 0.8,
+   "ref": -0.285271974308868,
+   "escala": 1.967
+  },
+  {
+   "expr": "((((-1.555) + atan((-2.731))) - (1.558 ^ 3)) + sqrt(abs(exp(x))))",
+   "x": 0.8,
+   "ref": -5.0648011394167245,
+   "escala": 6.556625837057995
+  },
+  {
+   "expr": "((1.714 / x) - x)",
+   "x": 0.8,
+   "ref": 1.3424999999999998,
+   "escala": 2.1425
+  },
+  {
+   "expr": "atan((-0.22))",
+   "x": 0.8,
+   "ref": -0.21655030497608926,
+   "escala": 1.0
+  },
+  {
+   "expr": "((cos(((-2.703) ^ 2)) + (-((-0.194) - 2.988))) / (x - 1.536))",
+   "x": 0.8,
+   "ref": -5.0309606654587204,
+   "escala": 7.306209
+  },
+  {
+   "expr": "(-2.752)",
+   "x": 0.8,
+   "ref": -2.752,
+   "escala": 2.752
+  },
+  {
+   "expr": "(-((cos(x) / (x ^ 3)) * (-2.435)))",
+   "x": 0.8,
+   "ref": 3.313439135274116,
+   "escala": 3.313439135274116
+  },
+  {
+   "expr": "(-(-0.266))",
+   "x": 0.8,
+   "ref": 0.266,
+   "escala": 1.0
+  },
+  {
+   "expr": "(2.217 + (-(1.356 + (2.245 / x))))",
+   "x": 0.8,
+   "ref": -1.94525,
+   "escala": 4.16225
+  },
+  {
+   "expr": "(-((-(1.619 + x)) + ((x - 2.446) / x)))",
+   "x": 0.8,
+   "ref": 4.4765,
+   "escala": 4.4765
+  },
+  {
+   "expr": "(((-1.066) / exp(x)) + (((-2.048) + ((-2.73) / 0.776)) / 0.465))",
+   "x": 0.8,
+   "ref": -12.448965830831543,
+   "escala": 12.448965830831543
+  },
+  {
+   "expr": "(((((-0.79) - x) + (0.118 - (-1.115))) ^ 3) - cos((x / (x ^ 2))))",
+   "x": 0.8,
+   "ref": -0.3608216553952687,
+   "escala": 1.59
+  },
+  {
+   "expr": "((x + (((-1.916) ^ 3) * (-0.257))) - (-(((-2.742) * x) / ((-1.775) + 0.774))))",
+   "x": 0.8,
+   "ref": 4.799080618480591,
+   "escala": 7.033743296
+  },
+  {
+   "expr": "tanh((-(-1.002)))",
+   "x": 0.8,
+   "ref": 0.7624328260682536,
+   "escala": 1.002
+  },
+  {
+   "expr": "(((-1.168) / (-x)) ^ 2)",
+   "x": 0.8,
+   "ref": 2.1315999999999997,
+   "escala": 2.1315999999999997
+  },
+  {
+   "expr": "(exp((-((-0.105) + (-1.037)))) - 1.937)",
+   "x": 0.8,
+   "ref": 1.1960281596243683,
+   "escala": 3.1330281596243683
+  },
+  {
+   "expr": "sin((sqrt(abs((0.025 / x))) / (sin((-0.622)) + ((-1.71) + x))))",
+   "x": 0.8,
+   "ref": -0.11815385890775322,
+   "escala": 1.71
+  },
+  {
+   "expr": "(((((-0.591) + (-0.338)) ^ 2) ^ 3) - exp(x))",
+   "x": 0.8,
+   "ref": -1.5827136705532898,
+   "escala": 2.225540928492468
+  },
+  {
+   "expr": "sqrt(abs(x))",
+   "x": 0.8,
+   "ref": 0.8944271909999159,
+   "escala": 1.0
+  },
+  {
+   "expr": "((cos((1.809 * 1.758)) ^ 3) * (0.474 + 0.357))",
+   "x": 0.8,
+   "ref": -0.8291415582037269,
+   "escala": 3.180222
+  },
+  {
+   "expr": "cos(sin((sqrt(abs(x)) / ((-2.903) / x))))",
+   "x": 0.8,
+   "ref": 0.9703805299522023,
+   "escala": 3.6287499999999997
+  },
+  {
+   "expr": "sqrt(abs(((sin((-2.953)) / x) * (-2.227))))",
+   "x": 0.8,
+   "ref": 0.7224183213119753,
+   "escala": 2.953
+  },
+  {
+   "expr": "((((x + x) - tanh(x)) ^ 2) - (((2.834 + x) - (x * (-1.721))) / ((x / (-0.42)) ^ 2)))",
+   "x": 0.8,
+   "ref": -0.5050745825893604,
+   "escala": 5.0108
+  },
+  {
+   "expr": "((-(-1.653)) - (sqrt(abs((x * 0.599))) ^ 3))",
+   "x": 0.8,
+   "ref": 1.3212772828279618,
+   "escala": 1.653
+  },
+  {
+   "expr": "atan(sqrt(abs(((x ^ 3) / exp(x)))))",
+   "x": 0.8,
+   "ref": 0.4472289565258624,
+   "escala": 2.225540928492468
+  },
+  {
+   "expr": "((-((x + x) * (x * 0.355))) ^ 3)",
+   "x": 0.8,
+   "ref": -0.09382422118400004,
+   "escala": 1.6
+  },
+  {
+   "expr": "(((((-0.213) / x) / exp(1.957)) / tanh((2.537 - (-0.193)))) * x)",
+   "x": 0.8,
+   "ref": -0.030350085313962237,
+   "escala": 7.07806099900993
+  },
+  {
+   "expr": "(cos((-exp((-1.344)))) * (-exp((-x))))",
+   "x": 0.8,
+   "ref": -0.4341344140934591,
+   "escala": 1.344
+  },
+  {
+   "expr": "exp((-2.93))",
+   "x": 0.8,
+   "ref": 0.05339703814519709,
+   "escala": 2.93
+  },
+  {
+   "expr": "((((1.673 / (-2.148)) * sin(2.52)) ^ 2) - (-((x / x) + (x - (-0.779)))))",
+   "x": 0.8,
+   "ref": 2.7847134204194655,
+   "escala": 2.7847134204194655
+  },
+  {
+   "expr": "(((-0.627) - (sqrt(abs(x)) / 0.382)) / (-1.209))",
+   "x": 0.8,
+   "ref": 2.4552791043610873,
+   "escala": 2.9684324371725546
+  },
+  {
+   "expr": "(((-1.447) + sin(cos(x))) * 1.459)",
+   "x": 0.8,
+   "ref": -1.174939483399573,
+   "escala": 1.459
+  },
+  {
+   "expr": "(exp(((2.597 + 1.464) + (0.133 - x))) ^ 2)",
+   "x": 0.8,
+   "ref": 887.1375113494735,
+   "escala": 887.1375113494735
+  },
+  {
+   "expr": "((-exp((0.867 * (-0.87)))) ^ 3)",
+   "x": 0.8,
+   "ref": -0.10405142821492838,
+   "escala": 1.0
+  },
+  {
+   "expr": "tanh((x - (x + (0.507 - (-1.007)))))",
+   "x": 0.8,
+   "ref": -0.9076463276025082,
+   "escala": 2.314
+  },
+  {
+   "expr": "(cos((sqrt(abs((-2.455))) + tanh((-1.404)))) * exp((-1.276)))",
+   "x": 0.8,
+   "ref": 0.21694996888739132,
+   "escala": 2.455
+  },
+  {
+   "expr": "(-(((x - (-0.49)) * (-x)) - exp(tanh(x))))",
+   "x": 0.8,
+   "ref": 2.974618432023583,
+   "escala": 2.974618432023583
+  },
+  {
+   "expr": "exp(0.029)",
+   "x": 0.8,
+   "ref": 1.0294245944751308,
+   "escala": 1.0294245944751308
+  },
+  {
+   "expr": "sqrt(abs(((-((-1.343) * x)) + (tanh((-1.878)) ^ 2))))",
+   "x": 0.8,
+   "ref": 1.4089410875437636,
+   "escala": 1.985114988169003
+  }
+ ]
+}
