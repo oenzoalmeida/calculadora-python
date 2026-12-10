@@ -46,13 +46,16 @@ export function formatarNumero(numero) {
   if (Number.isInteger(numero) && Math.abs(numero) < 1e15) {
     return String(numero).replace('.', ',');
   }
-  let texto = numero.toPrecision(12).replace(/0+$/, '').replace(/\.$/, '');
+  const texto = numero.toPrecision(12);
   if (texto.includes('e')) {
-    // números muito grandes/pequenos: notação científica com vírgula
+    // números muito grandes/pequenos: notação científica com vírgula.
+    // Os zeros do fim só podem ser removidos da mantissa: remover da
+    // string inteira também comeria zeros do expoente (1e-10 virava e-1).
     const [mant, exp] = texto.split('e');
-    return mant.replace('.', ',') + 'e' + exp;
+    const mantLimpa = mant.replace(/0+$/, '').replace(/\.$/, '');
+    return mantLimpa.replace('.', ',') + 'e' + exp;
   }
-  return texto.replace('.', ',');
+  return texto.replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
 }
 
 /** Aplica um operador a dois números. Lança DivisionByZeroError quando aplicável. */

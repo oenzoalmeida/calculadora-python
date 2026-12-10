@@ -105,6 +105,38 @@ test('formatarNumero limita precisão', () => {
   assert.equal(formatarNumero(1 / 3), '0,333333333333');
 });
 
+// ---- notação científica: regressão ----
+// Antes da correção, o corte de zeros do fim era feito na string inteira,
+// então também comia zeros do expoente: 1e-10 aparecia como 1,00000000000e-1.
+// A correção só corta zeros da mantissa e preserva sinal e dígitos do expoente.
+test('formatarNumero preserva expoente negativo terminado em zero', () => {
+  assert.equal(formatarNumero(1e-10), '1e-10');
+  assert.equal(formatarNumero(1e-20), '1e-20');
+  assert.equal(formatarNumero(2.5e-30), '2,5e-30');
+  assert.equal(formatarNumero(-1e-10), '-1e-10');
+});
+test('formatarNumero preserva expoente positivo terminado em zero', () => {
+  assert.equal(formatarNumero(1e20), '1e+20');
+  assert.equal(formatarNumero(1e30), '1e+30');
+  assert.equal(formatarNumero(1.2e30), '1,2e+30');
+});
+test('formatarNumero preserva expoente com mantissa decimal', () => {
+  assert.equal(formatarNumero(1.5e-10), '1,5e-10');
+  assert.equal(formatarNumero(1.5e20), '1,5e+20');
+  assert.equal(formatarNumero(1.23e-10), '1,23e-10');
+  assert.equal(formatarNumero(9.99e-100), '9,99e-100');
+});
+test('formatarNumero mantém números fora da notação científica', () => {
+  assert.equal(formatarNumero(2.5), '2,5');
+  assert.equal(formatarNumero(100), '100');
+  assert.equal(formatarNumero(1e10), '10000000000');
+  assert.equal(formatarNumero(1e-5), '0,00001');
+  assert.equal(formatarNumero(0.1 + 0.2), '0,3');
+});
+test('divisão que resulta em 1e-10 exibe o expoente correto', () => {
+  assert.equal(formatarNumero(calcular(1, '\u00f7', 1e10)), '1e-10');
+});
+
 // ---- divisão por zero e entradas inválidas ----
 test('divisão por zero lança erro específico', () => {
   assert.throws(() => calcular(5, '\u00f7', 0), DivisionByZeroError);
