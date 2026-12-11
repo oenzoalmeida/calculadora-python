@@ -137,6 +137,12 @@ test('divisão que resulta em 1e-10 exibe o expoente correto', () => {
   assert.equal(formatarNumero(calcular(1, '\u00f7', 1e10)), '1e-10');
 });
 
+test('formatarNumero preserva zeros inteiros quando a precisão arredonda uma fração', () => {
+  assert.equal(formatarNumero(100_000_000_000.1), '100000000000');
+  assert.equal(formatarNumero(-100_000_000_000.1), '-100000000000');
+  assert.equal(formatarNumero(100_000_000_000.9), '100000000001');
+});
+
 // ---- divisão por zero e entradas inválidas ----
 test('divisão por zero lança erro específico', () => {
   assert.throws(() => calcular(5, '\u00f7', 0), DivisionByZeroError);
