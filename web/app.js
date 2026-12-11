@@ -100,6 +100,9 @@ document.addEventListener('keydown', (evento) => {
   if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
   const alvo = evento.target;
   if (alvo instanceof HTMLAnchorElement) return;
+  // As teclas de atalho só valem na calculadora básica e nunca dentro de campos de texto dos outros módulos.
+  if (document.getElementById('painel-basica').hidden) return;
+  if (alvo instanceof Element && alvo.closest('input, textarea, select, [role=tab]')) return;
 
   const tecla = evento.key;
   if (/^\d$/.test(tecla)) { despachar(undefined, tecla); }

@@ -13,16 +13,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.10', '3.14']
+        # Versões com wheels conferidas para os pins de requirements-dev.txt
+        # (numpy/scipy cp310 e cp313). Python 3.14 exige revisar os pins antes.
+        python-version: ['3.10', '3.13']
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@v7
         with:
-          python-version: ${{ matrix.python-version }}
+          version: '0.13.8'
+          enable-cache: false
+      - name: Python com Tcl/Tk real e dependências fixadas
+        env:
+          UV_PYTHON: ${{ matrix.python-version }}
+        run: |
+          uv venv --managed-python --python "$UV_PYTHON" .venv
+          uv pip sync --python .venv/bin/python requirements-dev.txt
+          .venv/bin/python -c "import tkinter; print(tkinter.Tcl().eval('info patchlevel'))"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
       - name: Compile Python files
         run: python -m compileall -q .
-      - name: Testes do núcleo Python
-        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Testes do núcleo Python (calculadora + NumeriLab, com referências externas exigidas)
+        env:
+          NUMERILAB_EXIGIR_REFERENCIAS: '1'
+        run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_*.py' -v
 
   web:
     runs-on: ubuntu-latest
@@ -31,5 +45,5 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Testes do motor de cálculo
-        run: node --test tests/calculator.test.mjs
+      - name: Testes do motor de cálculo e do espelho NumeriLab
+        run: node --test tests/*.test.mjs

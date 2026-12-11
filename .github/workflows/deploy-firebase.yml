@@ -7,16 +7,108 @@ name: Deploy Web (Firebase Hosting)
 #   FIREBASE_DEPLOY_SA    - firebase-deployer@<project>.iam.gserviceaccount.com
 on:
   workflow_dispatch:
+    inputs:
+      sha_autorizado:
+        description: SHA completo (40 caracteres) previamente autorizado para produção
+        required: true
+        type: string
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
+  revisao:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.validar.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validar referência, evento e checkout
+        id: validar
+        env:
+          SHA_AUTORIZADO: ${{ inputs.sha_autorizado }}
+        run: |
+          bash ferramentas/verificar_revisao_deploy.sh checkout
+          echo "sha=$SHA_AUTORIZADO" >> "$GITHUB_OUTPUT"
+
+  testes:
+    needs: revisao
+    # Tudo o que é relevante para o NumeriLab precisa passar ANTES de qualquer deploy.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Versões com wheels conferidas para os pins de requirements-dev.txt
+        # (numpy/scipy cp310 e cp313). Python 3.14 exige revisar os pins antes.
+        python-version: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.revisao.outputs.sha }}
+          persist-credentials: false
+      - name: Conferir o commit em checkout
+        env:
+          SHA_AUTORIZADO: ${{ needs.revisao.outputs.sha }}
+        run: bash ferramentas/verificar_revisao_deploy.sh checkout
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.13.8'
+          enable-cache: false
+      - name: Python com Tcl/Tk real e dependências fixadas
+        env:
+          UV_PYTHON: ${{ matrix.python-version }}
+        run: |
+          uv venv --managed-python --python "$UV_PYTHON" .venv
+          uv pip sync --python .venv/bin/python requirements-dev.txt
+          .venv/bin/python -c "import tkinter; print(tkinter.Tcl().eval('info patchlevel'))"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Suíte Python completa (NumeriLab + calculadora legada, referências científicas obrigatórias)
+        env:
+          NUMERILAB_EXIGIR_REFERENCIAS: '1'
+        run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_*.py'
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Testes JavaScript (calculadora original e espelho NumeriLab)
+        run: node --test tests/calculator.test.mjs tests/numerilab.test.mjs
+
+      - name: Verificação da interface sobre exatamente o diretório publicado (web/)
+        run: |
+          npm install --no-save puppeteer-core@23.11.1
+          python3 -m http.server 8765 --directory web &
+          servidor=$!
+          trap 'kill "$servidor"' EXIT
+          curl --fail --retry 5 --retry-connrefused --silent --show-error http://127.0.0.1:8765/index.html --output /tmp/numerilab-index.html
+          NUMERILAB_URL=http://127.0.0.1:8765/index.html node ferramentas/testar_interface.mjs
+
   deploy:
+    needs: [revisao, testes]
+    # Publicação definitiva restrita à referência autorizada.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.revisao.outputs.sha }}
+          persist-credentials: false
+      - name: Conferir o commit em checkout
+        env:
+          SHA_AUTORIZADO: ${{ needs.revisao.outputs.sha }}
+        run: bash ferramentas/verificar_revisao_deploy.sh checkout
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
 
       - uses: google-github-actions/auth@v3
         id: auth
@@ -24,19 +116,6 @@ jobs:
           workload_identity_provider: ${{ secrets.FIREBASE_WIF_PROVIDER }}
           service_account: ${{ secrets.FIREBASE_DEPLOY_SA }}
           token_format: access_token
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
-
-      - name: Testes antes de publicar
-        run: |
-          node --test tests/calculator.test.mjs
-          python -m unittest discover -s tests -p 'test_*.py'
 
       - name: Deploy to Firebase Hosting
         env:

@@ -1,587 +1,164 @@
-@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@500;600;700&family=Share+Tech+Mono&display=swap');
-/* Calculadora web, port da versão acadêmica em Tkinter.
-   Identidade visual herda a paleta escura/laranja do original. */
-
+/* NumeriLab: identidade "papel milimetrado". Tinta azul-marinho sobre papel quente,
+   vermelho-tijolo para erro, verde-azulado para dados. Sem fontes externas (CSP). */
 :root {
-  --fundo: #0f0f11;
-  --superficie: #17171a;
-  --superficie-2: #1e1e22;
-  --borda: #2a2a30;
-  --texto: #f2f2f3;
-  --texto-2: #9b9ba3;
-  --acento: #e8863a;
-  --acento-forte: #f2984f;
-  --tecla: #26262b;
-  --tecla-hover: #333339;
-  --erro: #ff6b6b;
-  --raio: 14px;
+  --papel: #f6f4ec; --papel-2: #efece0; --branco: #fffdf8; --tinta: #14213d; --tinta-2: #3b4660;
+  --linha: #cfc9b4; --acento: #a8321c; --dado: #0b6b63; --laranja: #e8863a; --ok: #0b6b63;
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serifa: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
 }
-
 * { box-sizing: border-box; }
-
-html, body { height: 100%; }
-
+html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(1100px 700px at 80% -10%, #1c1c22 0%, var(--fundo) 55%);
-  color: var(--texto);
-  display: grid;
-  place-items: center;
-  padding: clamp(12px, 3vw, 40px);
+  margin: 0; font-family: var(--fonte); color: var(--tinta); line-height: 1.5; background-color: var(--papel);
+  background-image: linear-gradient(#ede9da 1px, transparent 1px), linear-gradient(90deg, #ede9da 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.pular { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: var(--papel); padding: 8px 12px; border-radius: 6px; z-index: 10; }
+.pular:focus { left: 8px; }
+:focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
+.topo { background: var(--tinta); color: var(--papel); padding: 10px clamp(12px, 3vw, 32px) 0; }
+.marca { display: flex; gap: 12px; align-items: center; }
+.marca h1 { font: 700 1.35rem/1.1 var(--serifa); margin: 0; letter-spacing: .01em; }
+.marca p { margin: 2px 0 0; font-size: .85rem; color: #d6d9e4; }
+.abas { display: flex; gap: 4px; margin-top: 8px; overflow-x: auto; scrollbar-width: thin; }
+.abas [role=tab] {
+  font: 600 .92rem var(--fonte); color: #e4e7f0; background: transparent; border: 0; border-bottom: 4px solid transparent;
+  padding: 8px 12px; cursor: pointer; white-space: nowrap; min-height: 40px; border-radius: 6px 6px 0 0;
+}
+.abas [role=tab]:hover { background: #22325a; }
+.abas [role=tab][aria-selected=true] { color: var(--tinta); background: var(--papel); border-bottom-color: var(--laranja); }
+.abas [role=tab]:focus-visible { outline-color: #ffd9a8; outline-offset: -3px; }
+.conteudo { max-width: 1120px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 40px; }
+.painel-aba[hidden] { display: none; }
+.painel-cab h2 { font: 700 1.6rem/1.2 var(--serifa); margin: 0 0 6px; }
+.painel-cab p { margin: 0 0 16px; color: var(--tinta-2); max-width: 70ch; }
+.rodape { text-align: center; padding: 20px 16px 36px; color: var(--tinta-2); font-size: .9rem; }
+.rodape a, .nota a, a { color: #1d3f8a; }
+
+/* formulários */
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 16px; align-items: end;
+  background: var(--branco); border: 1px solid var(--linha); border-radius: 10px; padding: 16px; box-shadow: 0 1px 0 var(--linha); }
+.campos { display: contents; }
+[hidden] { display: none !important; } /* display:flex/grid do autor venceria o atributo hidden */
+.campo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.campo.larga { grid-column: 1 / -1; }
+.campo label { font-weight: 600; font-size: .9rem; }
+.campo small { color: var(--tinta-2); font-size: .8rem; }
+input, select, textarea { font: inherit; color: var(--tinta); background: #fff; border: 1.5px solid #6b7488; border-radius: 6px; padding: 9px 10px; min-height: 44px; width: 100%; }
+select { padding-right: 30px; }
+input:focus, select:focus, textarea:focus { border-color: var(--tinta); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.botao { font: 700 1rem var(--fonte); color: #fff; background: var(--tinta); border: 0; border-radius: 6px; padding: 10px 20px; min-height: 44px; cursor: pointer; }
+.botao:hover { background: #22325a; }
+.botao.secundario { background: #fff; color: var(--tinta); border: 1.5px solid var(--tinta); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.chip { background: var(--branco); border: 1px solid var(--tinta-2); color: var(--tinta); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; font-size: .9rem; }
+.chip:hover { background: #fff4e6; }
+
+/* resultados */
+.resultado-grande { margin: 18px 0 8px; padding: 14px 16px; background: var(--branco); border-left: 6px solid var(--dado); border-radius: 0 8px 8px 0; font: 600 1.5rem/1.3 var(--fonte); overflow-wrap: anywhere; }
+.resultado-grande.mono { font-family: var(--mono); }
+.resultado-grande .rotulo { display: block; font: 600 .78rem var(--fonte); color: var(--tinta-2); text-transform: uppercase; letter-spacing: .06em; }
+.nota { color: var(--tinta-2); font-size: .92rem; max-width: 80ch; }
+.aviso { margin: 10px 0; padding: 10px 14px; border-radius: 6px; border: 1px solid; font-size: .95rem; max-width: 90ch; }
+.aviso-erro { background: #fdeee9; border-color: var(--acento); color: #7a1f0f; }
+.aviso-aviso { background: #fff6dc; border-color: #8a6a00; color: #5c4600; }
+.aviso-nota { background: var(--branco); border-color: var(--linha); color: var(--tinta-2); }
+h3 { font: 700 1.15rem var(--serifa); margin: 22px 0 8px; }
+code { font-family: var(--mono); background: var(--papel-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+details { margin: 14px 0; } summary { cursor: pointer; font-weight: 600; padding: 6px 0; min-height: 32px; }
+
+/* resultado desatualizado: os valores antigos ficam esmaecidos até nova execução.
+   O aviso NÃO herda o esmaecimento: a opacidade é por filho, não no contêiner. */
+.desatualizado > :not(.aviso-desatualizado) { opacity: .55; }
+.aviso-desatualizado { font-weight: 600; }
+
+/* tabelas */
+.tabela-rolagem { overflow-x: auto; margin: 12px 0; border: 1px solid var(--linha); border-radius: 8px; background: var(--branco); max-width: 100%; }
+.tabela { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.tabela caption { text-align: left; font-weight: 700; padding: 10px 12px; background: var(--papel-2); border-bottom: 1px solid var(--linha); position: sticky; left: 0; }
+.tabela th, .tabela td { padding: 8px 12px; border-bottom: 1px solid #e6e1cf; text-align: left; vertical-align: top; }
+.tabela th[scope=col] { background: #e9e5d3; white-space: nowrap; }
+.tabela th[scope=row] { font-weight: 600; }
+.tabela tbody tr:nth-child(even) { background: #faf8f0; }
+
+/* gráficos */
+figure { margin: 16px 0; } figcaption { color: var(--tinta-2); font-size: .88rem; margin-top: 6px; max-width: 80ch; }
+.grafico { width: 100%; height: 300px; display: block; background: var(--branco); border: 1px solid var(--linha); border-radius: 8px; }
+.grafico.alto { height: 380px; }
+
+.form > .larga { grid-column: 1 / -1; }
+/* o seletor principal de cada painel ganha largura dupla para não cortar o texto */
+#painel-algebra .form > .campo:first-child, #painel-metodos .form > .campo:first-child,
+#painel-laboratorio .form > .campo:first-child, #lab-opcoes > .campo:first-child { grid-column: span 2; }
+.rotulo-grade { font-weight: 600; font-size: .9rem; display: block; margin-bottom: 4px; }
+
+/* matriz */
+.matriz { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--colunas, 4), minmax(48px, 1fr)); gap: 6px; max-width: 640px; }
+.celula { text-align: right; padding: 8px 6px; }
+.celula.termo { background: #fff4e6; border-color: var(--acento); }
+/* operandos irrelevantes ficam ocultos: a coluna laranja some nas operações
+   entre matrizes, e na norma só o vetor aparece */
+.matriz.sem-vetor .celula.termo { display: none; }
+.matriz.so-vetor .celula:not(.termo) { display: none; }
+/* telas estreitas: células com largura mínima fixa e rolagem dentro do cartão,
+   nunca passando da borda */
+@media (max-width: 560px) {
+  .matriz { grid-template-columns: repeat(var(--colunas, 4), minmax(40px, 44px)); gap: 4px; overflow-x: auto; justify-content: start; padding-bottom: 4px; }
+  /* com uma única coluna de grade, o campo em dobro criaria uma faixa implícita
+     que passa da borda do cartão: ele ocupa a linha inteira */
+  #painel-algebra .form > .campo:first-child, #painel-metodos .form > .campo:first-child,
+  #painel-laboratorio .form > .campo:first-child, #lab-opcoes > .campo:first-child { grid-column: 1 / -1; }
 }
 
-.shell {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  align-items: stretch;
-  justify-content: center;
-  width: min(100%, 760px);
-}
+/* calculadora básica (mesmas classes e ids da versão anterior) */
+.shell { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 24px; align-items: start; }
+.calc { background: var(--tinta); color: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 8px 0 #0c1630; }
+.calc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.calc-head h2 { margin: 0; font: 700 1.1rem var(--serifa); }
+.badge { background: var(--laranja); color: #1b1200; border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: .85rem; }
+.display { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; background: #0c1630; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; min-height: 96px; overflow: hidden; }
+.display .expressao { color: #b7c0d8; font: 1rem var(--mono); min-height: 1.4em; }
+.display .resultado { font: 600 2.2rem/1.1 var(--mono); overflow-wrap: anywhere; text-align: right; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tecla { font: 600 1.15rem var(--fonte); min-height: 52px; border: 0; border-radius: 10px; background: #2c3a60; color: #fff; cursor: pointer; }
+.tecla:hover { background: #3a4a78; }
+.tecla:active { transform: translateY(1px); }
+.tecla.funcao { background: #55618a; }
+.tecla.operador { background: #b95a12; }
+.tecla.operador.ativo { background: #fff; color: #7a3a07; outline: 3px solid var(--laranja); }
+.tecla.igual { background: var(--laranja); color: #1b1200; }
+.tecla.memoria { background: #1d2a4d; font-size: .95rem; }
+.calc .erro { color: #ffb4a2; margin: 12px 0 0; font-weight: 600; }
+.calc :focus-visible { outline-color: #ffd9a8; }
+.painel { background: var(--branco); border: 1px solid var(--linha); border-radius: 12px; padding: 16px; }
+.painel-head { display: flex; justify-content: space-between; align-items: center; }
+.painel-head h2 { margin: 0; font: 700 1.1rem var(--serifa); }
+.link { background: none; border: 0; color: #1d3f8a; text-decoration: underline; cursor: pointer; font: inherit; min-height: 44px; padding: 0 8px; }
+.historico { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 6px; }
+.historico li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 6px; font-family: var(--mono); font-size: .92rem; }
+.historico .res { font-weight: 700; }
+.historico-vazio { color: var(--tinta-2); border-style: dashed !important; }
+.painel-foot { color: var(--tinta-2); font-size: .88rem; border-top: 1px solid var(--linha); padding-top: 10px; }
 
-/* ---- calculadora ---- */
-
-.calc {
-  background: var(--superficie);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  padding: 18px;
-  width: 100%;
-  max-width: 340px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.calc-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.calc-head h1 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: .02em;
-  color: var(--texto-2);
-}
-
-.badge {
-  font-size: .72rem;
-  font-weight: 700;
-  color: var(--acento);
-  border: 1px solid var(--acento);
-  border-radius: 999px;
-  padding: 2px 9px;
-}
-
-.display {
-  background: var(--fundo);
-  border: 1px solid var(--borda);
-  border-radius: 10px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 84px;
-  justify-content: flex-end;
-  overflow: hidden;
-}
-
-.expressao {
-  font-size: .95rem;
-  color: var(--texto-2);
-  text-align: right;
-  min-height: 1.3em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.resultado {
-  font-size: clamp(1.8rem, 7vw, 2.4rem);
-  font-weight: 700;
-  text-align: right;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.tecla {
-  appearance: none;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: var(--tecla);
-  color: var(--texto);
-  font: inherit;
-  font-size: 1.15rem;
-  font-weight: 600;
-  padding: 14px 0;
-  cursor: pointer;
-  transition: background .12s ease, transform .06s ease, border-color .12s ease;
-}
-
-.tecla:hover { background: var(--tecla-hover); }
-.tecla:active { transform: scale(.96); }
-
-.tecla:focus-visible,
-.link:focus-visible {
-  outline: 2px solid var(--acento);
-  outline-offset: 2px;
-}
-
-.tecla.funcao {
-  background: var(--superficie-2);
-  color: var(--texto-2);
-  font-size: 1rem;
-}
-.tecla.funcao:hover { background: #2b2b31; color: var(--texto); }
-
-.tecla.operador {
-  background: rgba(232, 134, 58, .14);
-  color: var(--acento);
-}
-.tecla.operador:hover { background: rgba(232, 134, 58, .24); }
-
-.tecla.operador.ativo {
-  background: var(--acento);
-  color: #141416;
-}
-
-.tecla.igual { background: var(--acento); color: #141416; }
-.tecla.igual:hover { background: var(--acento-forte); }
-
-.tecla.memoria {
-  background: transparent;
-  border-color: var(--borda);
-  color: var(--texto-2);
-  font-size: .92rem;
-  padding: 10px 0;
-}
-.tecla.memoria:hover { border-color: var(--acento); color: var(--acento); }
-
-.erro {
-  margin: 0;
-  font-size: .85rem;
-  color: var(--erro);
-  text-align: right;
-}
-
-/* ---- histórico ---- */
-
-.painel {
-  background: var(--superficie);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  padding: 18px;
-  width: 100%;
-  max-width: 340px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.painel-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.painel-head h2 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--texto-2);
-}
-
-.link {
-  appearance: none;
-  background: none;
-  border: none;
-  color: var(--acento);
-  font: inherit;
-  font-size: .8rem;
-  cursor: pointer;
-  padding: 2px 4px;
-  border-radius: 6px;
-}
-.link:hover { text-decoration: underline; }
-
-.historico {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 320px;
-}
-
-.historico li {
-  background: var(--fundo);
-  border: 1px solid var(--borda);
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-size: .88rem;
-}
-
-.historico li .res {
-  display: block;
-  color: var(--acento);
-  font-weight: 700;
-  font-size: 1rem;
-  margin-top: 2px;
-}
-
-.historico-vazio {
-  color: var(--texto-2);
-  border-style: dashed !important;
-  text-align: center;
-}
-
-.painel-foot {
-  border-top: 1px solid var(--borda);
-  padding-top: 10px;
-  font-size: .78rem;
-  color: var(--texto-2);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.painel-foot a { color: var(--texto-2); }
-.painel-foot a:hover { color: var(--acento); }
-
-/* ---- responsivo ---- */
-
-@media (max-width: 720px) {
-  /* Calculadora em primeiro foco: o histórico fica abaixo do teclado e,
-     enquanto vazio, fica recolhido para não empurrar a ação principal. */
-  .shell { flex-direction: column; align-items: center; }
-  .painel { max-width: 340px; }
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
   .painel.vazio { display: none; }
-  .historico { max-height: 180px; }
+  .marca h1 { font-size: 1.25rem; }
+  .resultado-grande { font-size: 1.2rem; }
+  .display .resultado { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .abas [role=tab][aria-selected=true] { border-bottom-color: Highlight; } .resultado-grande { border-left-color: Highlight; } }
+
+@media (max-width: 640px) {
+  .abas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-x: visible; gap: 3px; }
+  .abas [role=tab] { white-space: normal; padding: 6px 4px; min-width: 0; text-align: center; font-size: .8rem; min-height: 40px; }
+  .conteudo { padding-top: 16px; }
+  .form { padding: 12px; }
+  .celula { padding: 6px 4px; min-height: 40px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tecla { transition: none; }
-}
-
-/* ------------------------------------------------------------------
-   Polimento de interface e movimento (referência de design: diretrizes
-   de interface da Apple / HIG e palestras de "fluid interfaces" da WWDC,
-   traduzidas para a web). Só refinamento: identidade visual, layout e
-   funcionalidades não mudam.
-------------------------------------------------------------------- */
-
-/* Alvos de toque de 44px nas teclas (as de memória ficavam em ~43px) */
-.tecla { min-height: 44px; }
-
-/* Botão "limpar histórico": alvo mínimo confortável sem mudar o visual */
-.link { min-height: 32px; }
-
-/* Foco de teclado mais visível (era anel de 2px) */
-.tecla:focus-visible,
-.link:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--acento);
-  outline-offset: 2px;
-}
-
-/* Borda das teclas de memória com contraste >= 3:1 (era --borda, ~1.3:1) */
-.tecla.memoria { border-color: #66666e; }
-
-/* Números tabulares no display e no histórico (larguras estáveis) */
-.display,
-.historico {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Entrada curta dos itens do histórico: fade + subida de 4px, interrompível */
-.historico li {
-  animation: calc-entrada 180ms ease-out;
-}
-
-@keyframes calc-entrada {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* Movimento reduzido: vira transição instantânea, sem perder a mudança de estado */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .tecla:active { transform: none; }
-}
-
-/* ==========================================================================
-   REDESIGN "RETRÔ LCD" - direção visual escolhida
-   Calculadora de mesa anos 80: corpo bege de plástico, teclas com relevo,
-   display LCD verde. Apenas CSS: nenhuma lógica alterada.
-   ========================================================================== */
-:root {
-  --fundo: #33302A;
-  --superficie: #E7DFCE;
-  --superficie-2: #DCD3BD;
-  --borda: #B4A98D;
-  --texto: #2A2519;
-  --texto-2: #6E6350;
-  --acento: #C75B23;
-  --acento-forte: #DE6E33;
-  --tecla: #F4EEDD;
-  --tecla-hover: #FFF9EA;
-  --erro: #B33A2B;
-  --raio: 18px;
-}
-
-body {
-  font-family: 'Chivo', system-ui, sans-serif;
-  background:
-    radial-gradient(1100px 700px at 80% -10%, #46423A 0%, var(--fundo) 60%);
-}
-
-.calc {
-  border: 1px solid #8F8670;
-  border-bottom-width: 4px;
-  box-shadow: 0 22px 44px rgba(0,0,0,.45), inset 0 2px 0 #FFF9EA;
-}
-
-.calc-head .badge {
-  background: #2A2519;
-  color: #E7DFCE;
-  font-family: 'Share Tech Mono', monospace;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  border-radius: 4px;
-}
-
-.display {
-  background: linear-gradient(180deg, #B9CD9C, #CBDCAE) !important;
-  border: 3px solid #8F9B72 !important;
-  border-radius: 10px !important;
-  box-shadow: inset 0 3px 10px rgba(35,48,20,.45) !important;
-}
-.display .expressao,
-.display .resultado {
-  color: #2E3B1F !important;
-  font-family: 'Share Tech Mono', monospace !important;
-  text-shadow: 0 1px 0 rgba(255,255,255,.25);
-}
-.display .erro { color: #7A2A1A !important; }
-
-.tecla {
-  background: linear-gradient(180deg, #FFF9EA, var(--tecla)) !important;
-  border: 1px solid #B4A98D !important;
-  border-bottom: 4px solid #A89C7E !important;
-  border-radius: 10px !important;
-  color: #2A2519 !important;
-  font-family: 'Chivo', sans-serif !important;
-  font-weight: 700 !important;
-  box-shadow: 0 2px 0 rgba(0,0,0,.12);
-}
-.tecla:hover { background: var(--tecla-hover) !important; }
-.tecla:active { transform: translateY(2px); border-bottom-width: 2px !important; }
-
-.tecla.operador {
-  background: linear-gradient(180deg, #3B362C, #2A2519) !important;
-  border-color: #1C1912 !important;
-  color: #F5C518 !important;
-}
-.tecla.operador.igual {
-  background: linear-gradient(180deg, var(--acento-forte), var(--acento)) !important;
-  border-color: #8F3E14 !important;
-  color: #FFF3E4 !important;
-}
-.tecla.funcao, .tecla.memoria {
-  background: linear-gradient(180deg, #DCD3BD, #CFC4A9) !important;
-  color: #4A4130 !important;
-}
-
-.painel {
-  background: var(--superficie);
-  border: 1px solid #8F8670;
-  border-bottom-width: 4px;
-  border-radius: var(--raio);
-  box-shadow: 0 22px 44px rgba(0,0,0,.45), inset 0 2px 0 #FFF9EA;
-  color: var(--texto);
-}
-.painel-head h2 {
-  font-family: 'Share Tech Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: .14em;
-  color: var(--texto);
-}
-.painel-head .link { color: var(--acento); }
-.historico li, .historico .linha {
-  border-bottom: 1px dashed #B4A98D;
-  color: var(--texto);
-  font-family: 'Share Tech Mono', monospace;
-}
-.historico-vazio { color: var(--texto-2); }
-.painel-foot { color: var(--texto-2); }
-.historico li {
-  background: transparent;
-  border: none;
-  border-bottom: 1px dashed #B4A98D;
-  border-radius: 0;
-}
-.historico li .res { color: var(--acento); }
-
-/* ==========================================================================
-   PASSADA VISÍVEL 2 (nov/2026) - tema "Aurora de Vidro"
-   Sala escura com aurora boreal ao fundo, calculadora em vidro fosco,
-   display verde-água luminoso e tecla "=" em gradiente quente.
-   Apenas CSS: nenhuma lógica, id ou estrutura alterada.
-   ========================================================================== */
-:root {
-  --fundo: #07090F;
-  --superficie: rgba(255, 255, 255, 0.06);
-  --superficie-2: rgba(255, 255, 255, 0.09);
-  --borda: rgba(255, 255, 255, 0.14);
-  --texto: #F3F5FA;
-  --texto-2: #9AA3B8;
-  --acento: #7DF9D2;
-  --acento-forte: #A8FFEB;
-  --tecla: rgba(255, 255, 255, 0.07);
-  --tecla-hover: rgba(255, 255, 255, 0.15);
-  --erro: #FF8A8A;
-  --raio: 26px;
-}
-
-body {
-  background:
-    radial-gradient(52rem 34rem at 12% -12%, rgba(56, 189, 248, 0.28), transparent 62%),
-    radial-gradient(46rem 32rem at 108% 112%, rgba(167, 139, 250, 0.30), transparent 60%),
-    radial-gradient(30rem 22rem at 88% 8%, rgba(125, 249, 210, 0.16), transparent 65%),
-    var(--fundo);
-  background-attachment: fixed;
-}
-
-.calc,
-.painel {
-  background: var(--superficie) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-  border: 1px solid var(--borda) !important;
-  border-bottom-width: 1px !important;
-  border-radius: var(--raio) !important;
-  box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-  color: var(--texto);
-}
-
-.calc-head h1,
-.painel-head h2 {
-  font-family: 'Share Tech Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--texto-2) !important;
-}
-
-.calc-head .badge {
-  background: rgba(125, 249, 210, 0.12) !important;
-  border: 1px solid rgba(125, 249, 210, 0.55) !important;
-  color: var(--acento) !important;
-  border-radius: 999px !important;
-  font-family: 'Share Tech Mono', monospace;
-  letter-spacing: 0.18em;
-}
-
-.display {
-  background: rgba(3, 10, 12, 0.72) !important;
-  border: 1px solid rgba(125, 249, 210, 0.28) !important;
-  border-radius: 16px !important;
-  box-shadow:
-    inset 0 4px 18px rgba(0, 0, 0, 0.6),
-    0 0 34px rgba(125, 249, 210, 0.10) !important;
-}
-.display .expressao,
-.display .resultado {
-  color: var(--acento) !important;
-  font-family: 'Share Tech Mono', monospace !important;
-  text-shadow: 0 0 18px rgba(125, 249, 210, 0.55);
-}
-.display .expressao { color: rgba(125, 249, 210, 0.6) !important; }
-.display .erro { color: var(--erro) !important; }
-
-.tecla {
-  background: var(--tecla) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  border-bottom-width: 1px !important;
-  border-radius: 14px !important;
-  color: var(--texto) !important;
-  font-family: 'Chivo', sans-serif !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-.tecla:hover { background: var(--tecla-hover) !important; }
-.tecla:active { transform: scale(0.94); border-bottom-width: 1px !important; }
-
-.tecla.funcao {
-  background: rgba(255, 255, 255, 0.045) !important;
-  color: var(--texto-2) !important;
-}
-.tecla.funcao:hover { color: var(--texto) !important; }
-
-.tecla.operador {
-  background: linear-gradient(150deg, rgba(56, 189, 248, 0.22), rgba(167, 139, 250, 0.22)) !important;
-  border-color: rgba(167, 139, 250, 0.45) !important;
-  color: #C4B5FD !important;
-}
-.tecla.operador:hover {
-  background: linear-gradient(150deg, rgba(56, 189, 248, 0.34), rgba(167, 139, 250, 0.34)) !important;
-}
-.tecla.operador.ativo {
-  background: linear-gradient(150deg, #38BDF8, #A78BFA) !important;
-  color: #0B0D14 !important;
-}
-.tecla.operador.igual {
-  background: linear-gradient(150deg, #FB923C, #F472B6) !important;
-  border-color: rgba(251, 146, 60, 0.6) !important;
-  color: #1A0E06 !important;
-  box-shadow: 0 8px 26px rgba(244, 114, 182, 0.35);
-}
-.tecla.operador.igual:hover {
-  background: linear-gradient(150deg, #FDBA74, #F9A8D4) !important;
-}
-.tecla.memoria {
-  background: transparent !important;
-  border-color: rgba(255, 255, 255, 0.22) !important;
-  color: var(--texto-2) !important;
-}
-.tecla.memoria:hover { border-color: var(--acento) !important; color: var(--acento) !important; }
-
-.painel-head .link { color: var(--acento); }
-.historico li {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
-  border-radius: 10px !important;
-  color: var(--texto);
-  font-family: 'Share Tech Mono', monospace;
-}
-.historico li .res { color: var(--acento); text-shadow: 0 0 12px rgba(125, 249, 210, 0.4); }
-.historico-vazio { color: var(--texto-2); border-style: dashed !important; }
-.painel-foot { border-top-color: var(--borda); color: var(--texto-2); }
-.painel-foot a { color: var(--texto-2); }
-.painel-foot a:hover { color: var(--acento); }
-
-.erro { color: var(--erro); }
+li.historico-vazio[hidden] { display: none; }

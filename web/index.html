@@ -3,32 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calculadora | Enzo Almeida</title>
-  <meta name="description" content="Calculadora web: versão moderna do meu projeto acadêmico em Python/Tkinter.">
-  <meta name="theme-color" content="#141416">
-  <!-- Open Graph / social preview -->
+  <title>NumeriLab | Laboratório de matemática computacional</title>
+  <meta name="description" content="NumeriLab: calculadora científica, álgebra linear, métodos numéricos e laboratório comparativo, com algoritmos próprios, analisador de expressões sem eval e validação contra NumPy, SciPy e mpmath.">
+  <meta name="theme-color" content="#14213d">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Calculadora">
+  <meta property="og:site_name" content="NumeriLab">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Calculadora | Enzo Almeida">
-  <meta property="og:description" content="Calculadora em Python (Tkinter) portada para a web.">
+  <meta property="og:title" content="NumeriLab | Laboratório de matemática computacional">
+  <meta property="og:description" content="Métodos numéricos com algoritmos próprios, erros explícitos e experimentos reproduzíveis.">
   <meta property="og:url" content="https://oenzoa-calculadora.web.app/">
   <meta property="og:image" content="https://oenzoa-calculadora.web.app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Calculadora | projeto em Python portado para a web">
+  <meta property="og:image:alt" content="Calculadora: projeto em Python adaptado para a web">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Calculadora | Enzo Almeida">
-  <meta name="twitter:description" content="Calculadora em Python (Tkinter) portada para a web.">
+  <meta name="twitter:title" content="NumeriLab | Laboratório de matemática computacional">
+  <meta name="twitter:description" content="Métodos numéricos com algoritmos próprios, erros explícitos e experimentos reproduzíveis.">
   <meta name="twitter:image" content="https://oenzoa-calculadora.web.app/og-image.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141416'/%3E%3Crect x='6' y='6' width='20' height='6' rx='2' fill='%23e8863a'/%3E%3Ccircle cx='10' cy='18' r='2' fill='%23fff'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%23fff'/%3E%3Ccircle cx='22' cy='18' r='2' fill='%23e8863a'/%3E%3Ccircle cx='10' cy='24' r='2' fill='%23fff'/%3E%3Ccircle cx='16' cy='24' r='2' fill='%23fff'/%3E%3Ccircle cx='22' cy='24' r='2' fill='%23e8863a'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=aurora2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2314213d'/%3E%3Cpath d='M8 30 C14 28 16 10 22 14 S28 21 32 20' stroke='%23f6f4ec' stroke-width='2' fill='none'/%3E%3Ccircle cx='14' cy='22' r='2.4' fill='%23e8863a'/%3E%3Ccircle cx='22' cy='14' r='2.4' fill='%23e8863a'/%3E%3Ccircle cx='32' cy='20' r='2.4' fill='%23e8863a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=numerilab2">
 </head>
 <body>
-  <main class="shell">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="marca"><svg class="logo" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="8" fill="#14213d"/><path d="M8 32 L8 8 M8 32 L32 32" stroke="#f6f4ec" stroke-width="1.5" fill="none" opacity=".45"/><path d="M8 30 C 14 28, 16 10, 22 14 S 28 21, 32 20" stroke="#f6f4ec" stroke-width="2" fill="none"/><circle cx="14" cy="22" r="2.4" fill="#e8863a"/><circle cx="22" cy="14" r="2.4" fill="#e8863a"/><circle cx="32" cy="20" r="2.4" fill="#e8863a"/></svg><div><h1>NumeriLab</h1><p>laboratório de matemática computacional</p></div></div>
+    <nav aria-label="Módulos">
+      <div class="abas" role="tablist" aria-label="Módulos do NumeriLab" id="abas">
+        <button type="button" role="tab" id="aba-basica" aria-controls="painel-basica" aria-selected="true" tabindex="0">Calculadora básica</button>
+        <button type="button" role="tab" id="aba-cientifica" aria-controls="painel-cientifica" aria-selected="false" tabindex="-1">Científica</button>
+        <button type="button" role="tab" id="aba-algebra" aria-controls="painel-algebra" aria-selected="false" tabindex="-1">Álgebra linear</button>
+        <button type="button" role="tab" id="aba-metodos" aria-controls="painel-metodos" aria-selected="false" tabindex="-1">Métodos numéricos</button>
+        <button type="button" role="tab" id="aba-funcoes" aria-controls="painel-funcoes" aria-selected="false" tabindex="-1">Funções</button>
+        <button type="button" role="tab" id="aba-laboratorio" aria-controls="painel-laboratorio" aria-selected="false" tabindex="-1">Laboratório</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="conteudo">
+    <section id="painel-basica" class="painel-aba" role="tabpanel" aria-labelledby="aba-basica" tabindex="-1">
+      <div class="shell">
     <section class="calc" aria-label="Calculadora">
       <header class="calc-head">
-        <h1>Calculadora</h1>
+        <h2>Calculadora básica</h2>
         <span class="badge" id="memoria-badge" hidden>M</span>
       </header>
 
@@ -85,8 +101,27 @@
         <a href="https://github.com/oenzoalmeida/calculadora-python" rel="noopener">ver código ↗</a>
       </footer>
     </aside>
+      </div>
+    </section>
+    <section id="painel-cientifica" class="painel-aba" role="tabpanel" aria-labelledby="aba-cientifica" tabindex="-1" hidden></section>
+    <section id="painel-algebra" class="painel-aba" role="tabpanel" aria-labelledby="aba-algebra" tabindex="-1" hidden></section>
+    <section id="painel-metodos" class="painel-aba" role="tabpanel" aria-labelledby="aba-metodos" tabindex="-1" hidden></section>
+    <section id="painel-funcoes" class="painel-aba" role="tabpanel" aria-labelledby="aba-funcoes" tabindex="-1" hidden></section>
+    <section id="painel-laboratorio" class="painel-aba" role="tabpanel" aria-labelledby="aba-laboratorio" tabindex="-1" hidden></section>
   </main>
 
+  <footer class="rodape">
+    <p>Projeto acadêmico de Enzo Almeida. A calculadora Python/Tkinter original continua no repositório, intacta.</p>
+    <p><a href="https://github.com/oenzoalmeida/calculadora-python" rel="noopener">Código</a> ·
+      <a href="docs/ALGORITMOS.md">Algoritmos</a> ·
+      <a href="docs/FUNDAMENTACAO.md">Fundamentação</a> ·
+      <a href="docs/ESTABILIDADE.md">Estabilidade</a> ·
+      <a href="docs/LIMITACOES.md">Limitações</a> ·
+      <a href="docs/EXPERIMENTOS.md">Experimentos</a></p>
+    <p>A documentação fica em <code>docs/</code> dentro da pasta <code>web/</code>: fonte única, servida junto com a aplicação. Para conferir localmente exatamente o que o Firebase publica, sirva a pasta <code>web/</code> do clone (ex.: <code>python3 -m http.server -d &lt;clone&gt;/web</code>) e abra <code>/index.html</code>.</p>
+  </footer>
+
   <script type="module" src="app.js"></script>
+  <script type="module" src="ui/principal.js"></script>
 </body>
 </html>
