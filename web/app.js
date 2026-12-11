@@ -3,7 +3,7 @@ import {
   aplicarPorcentagem, alternarSinal, apagarUltimo, limparTudo,
   memoriaMais, memoriaMenos, memoriaRecuperar, memoriaLimpar, temMemoria,
   DivisionByZeroError, InvalidInputError,
-} from './calculator.js';
+} from './calculator.js?v=numerilab-v4';
 
 const el = {
   expressao: document.getElementById('expressao'),
