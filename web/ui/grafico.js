@@ -9,14 +9,28 @@ const CORES = ['#0b6b63', '#a8321c', '#2f4a8a', '#7a5a00', '#6b2f7a'];
 const TINTA = '#14213d';
 const GRADE = '#d8d3c2';
 
-function tiques(min, max, alvo = 6) {
+export function tiques(min, max, alvo = 6) {
+  if (!Number.isFinite(min) || !Number.isFinite(max) || !(min < max) ||
+      !Number.isFinite(alvo) || alvo <= 0) return [];
+  const extremos = [min, max];
   const bruto = (max - min) / alvo;
+  if (!Number.isFinite(bruto) || bruto <= 0) return extremos;
   const pot = Math.pow(10, Math.floor(Math.log10(bruto)));
   const frac = bruto / pot;
   const passo = (frac < 1.5 ? 1 : frac < 3.5 ? 2 : frac < 7.5 ? 5 : 10) * pot;
+  if (!Number.isFinite(passo) || passo <= 0) return extremos;
+
   const saida = [];
-  for (let v = Math.ceil(min / passo) * passo; v <= max + passo * 1e-9; v += passo) saida.push(Math.abs(v) < passo * 1e-9 ? 0 : v);
-  return saida;
+  let v = Math.ceil(min / passo) * passo;
+  const limite = max + passo * 1e-9;
+  for (let i = 0; i < 64 && Number.isFinite(v) && v <= limite; i += 1) {
+    saida.push(Math.abs(v) < passo * 1e-9 ? 0 : v);
+    const proximo = v + passo;
+    // A soma de um passo pequeno pode ser arredondada de volta ao mesmo ponto.
+    if (!(proximo > v)) return extremos;
+    v = proximo;
+  }
+  return saida.length ? saida : extremos;
 }
 
 const fmt = (v) => formatarNumero(v, 4);
