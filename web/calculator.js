@@ -55,7 +55,9 @@ export function formatarNumero(numero) {
     const mantLimpa = mant.replace(/0+$/, '').replace(/\.$/, '');
     return mantLimpa.replace('.', ',') + 'e' + exp;
   }
-  return texto.replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+  // A precisão pode arredondar uma fração para um inteiro, já sem ponto.
+  const decimal = texto.includes('.') ? texto.replace(/0+$/, '').replace(/\.$/, '') : texto;
+  return decimal.replace('.', ',');
 }
 
 /** Aplica um operador a dois números. Lança DivisionByZeroError quando aplicável. */
