@@ -118,6 +118,32 @@ class DividirTests(unittest.TestCase):
         self.assertGreater(Calculadora.dividir(1, 1e-300), 0)
 
 
+class ReferenciaNumericaNotacaoCientificaTests(unittest.TestCase):
+    """Referencia numerica em Python para os casos da regressao JS.
+
+    O erro corrigido era so de exibicao na versao web
+    (web/calculator.js, formatarNumero): o expoente perdia o zero final,
+    entao 1e-10 aparecia como 1,00000000000e-1. O motor Python nao tinha
+    esse formatador, por isso aqui so se fixa o valor numerico que o
+    teste JS espera exibir. Nenhuma operacao muda.
+    """
+
+    def test_valores_da_regressao_sao_distintos_do_expoente_cortado(self):
+        self.assertEqual(1e-10, 1 / 10 ** 10)
+        self.assertNotEqual(1e-10, 1e-1)
+        self.assertEqual(1e20, 10 ** 20)
+        self.assertNotEqual(1e20, 1e2)
+        self.assertEqual(1e-20, 1 / 10 ** 20)
+        self.assertNotEqual(1e-20, 1e-2)
+
+    def test_divisao_que_produz_1e_10(self):
+        self.assertEqual(Calculadora.dividir(1, 1e10), 1e-10)
+
+    def test_mantissa_decimal_em_notacao_cientifica(self):
+        self.assertEqual(1.5e-10, 1.5 / 10 ** 10)
+        self.assertEqual(1.5e20, 1.5 * 10 ** 20)
+
+
 class MetodosEstaticosTests(unittest.TestCase):
     def test_funcionam_sem_instanciar(self):
         # Os métodos são estáticos: a interface chama pela instância, mas
