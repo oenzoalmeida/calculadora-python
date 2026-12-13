@@ -32,7 +32,7 @@ class CalculadoraApp:
         self.configurar_teclado()
 
     def configurar_janela(self) -> None:
-        self.janela.title("Calculadora em Python")
+        self.janela.title("NumeriLab | Calculadora")
         self.janela.geometry("390x650")
         self.janela.minsize(360, 600)
         self.janela.configure(bg=self.COR_FUNDO)

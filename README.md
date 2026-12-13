@@ -1,4 +1,4 @@
-# Calculadora em Python (e na web) + NumeriLab
+# NumeriLab
 
 Calculadora com interface gráfica desenvolvida em Python utilizando Tkinter. Desde 2026, o repositório também inclui uma versão web construída sobre a mesma lógica, e o **NumeriLab**, um laboratório de métodos numéricos que convive com a calculadora original sem substituí-la.
 
