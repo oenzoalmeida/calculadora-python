@@ -81,6 +81,10 @@ cd calculadora-python
 python main.py
 ```
 
+Na calculadora desktop, abra **NumeriLab** para avaliar expressões e usar os 12 métodos numéricos do núcleo Python. Cada método vem com um exemplo editável e mostra os diagnósticos disponíveis, como convergência, resíduo e erro estimado. Gráficos e laboratório comparativo continuam na versão web.
+
+Para instalar apenas o pacote Python em um ambiente virtual, execute `python -m pip install .` na raiz. O comando `numerilab-desktop` abre o laboratório diretamente. Importar o núcleo em scripts não requer Tkinter; a interface gráfica requer Python com Tcl/Tk e um display.
+
 ### Versão web
 
 ```bash
@@ -94,8 +98,8 @@ python -m http.server 8000 --directory web
 ```
 calculadora-python/
 ├── calculadora.py          # lógica da versão original (preservada)
-├── main.py                 # interface Tkinter da versão original (preservada)
-├── numerilab/              # núcleo NumeriLab em Python puro
+├── main.py                 # calculadora Tkinter com acesso ao NumeriLab
+├── numerilab/              # núcleo Python e adaptador desktop separado
 ├── web/                    # versão web
 │   ├── index.html          # página única: calculadora + módulos NumeriLab
 │   ├── 404.html            # página de erro (Firebase Hosting)

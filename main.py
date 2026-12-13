@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 from calculadora import Calculadora
+from numerilab.desktop import abrir_painel
 
 
 class CalculadoraApp:
@@ -78,14 +79,21 @@ class CalculadoraApp:
         )
         titulo.pack(side="left")
 
-        subtitulo = tk.Label(
-            cabecalho,
-            text="Python",
-            font=("Segoe UI", 10),
-            bg=self.COR_FUNDO,
-            fg=self.COR_TEXTO_SECUNDARIO,
+        self.painel_numerilab = None
+        self.botao_numerilab = tk.Button(
+            cabecalho, text="NumeriLab", command=self.abrir_numerilab,
+            bg=self.COR_BOTAO, fg=self.COR_TEXTO,
+            activebackground=self.COR_BOTAO_HOVER, activeforeground=self.COR_TEXTO,
+            padx=10, pady=4,
         )
-        subtitulo.pack(side="right", pady=(10, 0))
+        self.botao_numerilab.pack(side="right")
+
+    def abrir_numerilab(self) -> None:
+        if self.painel_numerilab is not None and self.painel_numerilab.winfo_exists():
+            self.painel_numerilab.lift()
+            self.painel_numerilab.focus_set()
+            return
+        self.painel_numerilab = abrir_painel(self.janela)
 
     def criar_display(self) -> None:
         area_display = tk.Frame(

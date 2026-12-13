@@ -1,7 +1,7 @@
 """NumeriLab: núcleo matemático de referência (Python puro, sem dependências).
 
-Este pacote não importa tkinter nem nenhuma interface. A calculadora original
-(calculadora.py e main.py) continua intacta ao lado dele.
+Importar o núcleo não carrega o Tkinter. A interface é disponibilizada
+separadamente pelo módulo desktop.
 """
 
 from .errors import ErroNumerilab
