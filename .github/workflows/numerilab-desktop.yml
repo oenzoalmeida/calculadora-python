@@ -1,0 +1,46 @@
+name: NumeriLab Desktop
+
+on:
+  push:
+    paths:
+      - 'numerilab/**'
+      - 'main.py'
+      - 'calculadora.py'
+      - 'pyproject.toml'
+      - 'tests/test_numerilab_desktop.py'
+      - '.github/workflows/numerilab-desktop.yml'
+  pull_request:
+    paths:
+      - 'numerilab/**'
+      - 'main.py'
+      - 'calculadora.py'
+      - 'pyproject.toml'
+      - 'tests/test_numerilab_desktop.py'
+      - '.github/workflows/numerilab-desktop.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Preparar Tcl/Tk e display virtual
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends python3-tk python3-venv xvfb xauth
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/numerilab-venv"
+          echo "$RUNNER_TEMP/numerilab-venv/bin" >> "$GITHUB_PATH"
+      - name: Construir e instalar o wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/dist" .
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -c "import sys,numerilab; assert 'tkinter' not in sys.modules; assert numerilab.avaliar_expressao('2+3')['valor'] == 5"
+          test -x "$RUNNER_TEMP/numerilab-venv/bin/numerilab-desktop"
+          xvfb-run -a python -c "import tkinter as t; from numerilab.desktop import montar_painel; w=t.Tk(); montar_painel(w); w.update(); w.destroy()"
+      - name: Testar o fluxo da calculadora até o laboratório
+        env:
+          NUMERILAB_EXIGIR_TK: '1'
+        run: xvfb-run -a python -m unittest discover -s tests -p test_numerilab_desktop.py -v
