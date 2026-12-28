@@ -26,11 +26,11 @@
 
 ## Pendências desta entrega
 
-- Publicação: o site publicado corresponde à revisão `0b05090` (deploy #13, em 11/12/2026) e o conteúdo
-  de `web/` não mudou desde então. Um deploy do SHA atual da `main` não foi acionado.
+- Publicação: a revisão publicada é a da última execução bem-sucedida do workflow de deploy, identificável no
+  histórico de execuções, sem SHA fixo neste arquivo. Execuções: https://github.com/oenzoalmeida/calculadora-python/actions/workflows/deploy-firebase.yml
 - Prévia no Firebase: suspensa até confirmar as permissões da identidade WIF.
-- PR #24: aberto, com conteúdo superado pela integração. O encerramento depende de autorização.
-- Renomeação do repositório e exclusão das 21 branches antigas: dependem de autorização expressa.
+- PR #24: encerrado, com a cobertura das alterações conferida na `main`.
+- Renomeação do repositório: não realizada. As 23 branches antigas seguem no repositório e a exclusão depende de autorização expressa.
 - CI: validada na `main` em 13/12/2026 (execução 118).
 
 ## Relação com Ciência da Computação
