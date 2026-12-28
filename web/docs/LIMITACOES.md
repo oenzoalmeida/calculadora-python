@@ -26,11 +26,12 @@
 
 ## Pendências desta entrega
 
-- Publicação efetiva: branches e PRs no GitHub, canal de preview no Firebase e eventual encerramento do PR #24
-  dependem de acesso de escrita ao repositório (token expirado; ver relatório final).
-- CI: workflow atualizado localmente; só será validado de fato quando houver push.
-- Auditoria do proprietário: merge para main, renomeação do repositório e publicação definitiva
-  aguardam autorização expressa, conforme o Complemento 01.
+- Publicação: o site publicado corresponde à revisão `0b05090` (deploy #13, em 11/12/2026) e o conteúdo
+  de `web/` não mudou desde então. Um deploy do SHA atual da `main` não foi acionado.
+- Prévia no Firebase: suspensa até confirmar as permissões da identidade WIF.
+- PR #24: aberto, com conteúdo superado pela integração. O encerramento depende de autorização.
+- Renomeação do repositório e exclusão das 21 branches antigas: dependem de autorização expressa.
+- CI: validada na `main` em 13/12/2026 (execução 118).
 
 ## Relação com Ciência da Computação
 
