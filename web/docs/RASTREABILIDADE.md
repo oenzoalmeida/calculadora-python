@@ -1,8 +1,8 @@
 # Rastreabilidade dos requisitos
 
-Matriz requisito → implementação → verificação. ACAD-01.01, Complementos 01 e 02. Os hashes e os
-nomes de arquivo da entrega constam no relatório final (NumeriLab-relatorio.pdf) e em
-NumeriLab-importacao.md.
+Matriz requisito → implementação → verificação. ACAD-01.01, Complementos 01, 02 e 03 e integração
+das etapas. Os hashes e os nomes de arquivo das entregas de 10/12/2026 constam no relatório final
+(NumeriLab-relatorio.pdf) e em NumeriLab-importacao.md. O estado integrado está em PUBLICACAO.md.
 
 ## Complemento 01 (base do NumeriLab)
 
@@ -49,3 +49,23 @@ NumeriLab-importacao.md.
 | Documentação atualizada | ALGORITMOS, FUNDAMENTACAO, ESTABILIDADE, LIMITACOES, ARQUITETURA (ADR 6), PUBLICACAO, este arquivo | revisão de texto |
 | Entrega versionada, sem reusar o bundle anterior | bundle `numerilab-acad-20261210-v2.bundle`, ZIP de evidências v2, SHA-256 de ambos | relatório final |
 | Aguardar auditoria antes de push definitivo | nenhuma ref remota criada; roteiro de push em PUBLICACAO.md | relatório final |
+
+## Complemento 03 (etapa 10)
+
+| Requisito | Implementação | Verificação |
+| --- | --- | --- |
+| AUD-NL-01: resíduo zero não é convergência | bisseção mantém o erro estimado e informa que a convergência não foi demonstrada; motivos `residuo-zero` e `residuo-zero-no-extremo` no núcleo Python e no espelho JS | regressão `(x−0.1)·1e-320` em `tests/test_numerilab_extremos.py` e `tests/numerilab.test.mjs` |
+| AUD-NL-02: passo não representável na derivação | `derivada_numerica` rejeita o passo em que x + h = x, com diagnóstico, nas duas linguagens | testes de passo inválido e de ordem nas duas suítes |
+| AUD-NL-03: documentação fora do diretório publicado | `web/docs/` é fonte única, servida junto com a aplicação | `ferramentas/testar_interface.mjs` serve só `web/` e confere os links do rodapé |
+| AUD-NL-04: workflow sem testes e sem referência fixa | `deploy-firebase.yml` valida o SHA autorizado, roda as suítes Python e JS e a verificação de interface antes do deploy | leitura do workflow; execução #13, em 11/12/2026 |
+| AUD-NL-05: dependências não reprodutíveis | `requirements-dev.txt` com versões fixadas e `uv.lock` | `uv pip sync` no workflow, com as referências científicas obrigatórias |
+
+## Integração das etapas (0 a 10)
+
+| Requisito | Implementação | Verificação |
+| --- | --- | --- |
+| Etapas integradas em PRs revisáveis, com o histórico preservado | PRs #27 a #31 | histórico da `main` em `77674fe` |
+| CI verde na `main` | `.github/workflows/ci.yml` | execução 118, em 13/12/2026 |
+| Sem renomeação antecipada | repositório `calculadora-python`; rótulos NumeriLab no PR #31 | estado do repositório |
+| PR #24 preservado até decisão | aberto, superado pela integração | estado do PR |
+| Nenhuma tag publicada | a tag `pre-numerilab` existiu só no bundle local | `git ls-remote --tags` sem resultados |
