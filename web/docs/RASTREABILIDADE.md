@@ -66,6 +66,6 @@ das etapas. Os hashes e os nomes de arquivo das entregas de 10/12/2026 constam n
 | --- | --- | --- |
 | Etapas integradas em PRs revisáveis, com o histórico preservado | PRs #27 a #31 | histórico da `main` em `77674fe` |
 | CI verde na `main` | `.github/workflows/ci.yml` | execução 118, em 13/12/2026 |
-| Sem renomeação antecipada | repositório `calculadora-python`; rótulos NumeriLab no PR #31 | estado do repositório |
+| Sem renomeação antecipada | repositório `calculadora-python`; rótulos NumeriLab no PR #31 | estado do repositório na data; renomeado para `numerilab` em 29/12/2026 |
 | PR #24 preservado até decisão | aberto, superado pela integração | estado do PR |
 | Nenhuma tag publicada | a tag `pre-numerilab` existiu só no bundle local | `git ls-remote --tags` sem resultados |

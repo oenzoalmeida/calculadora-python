@@ -27,10 +27,10 @@
 ## Pendências desta entrega
 
 - Publicação: a revisão publicada é a da última execução bem-sucedida do workflow de deploy, identificável no
-  histórico de execuções, sem SHA fixo neste arquivo. Execuções: https://github.com/oenzoalmeida/calculadora-python/actions/workflows/deploy-firebase.yml
+  histórico de execuções, sem SHA fixo neste arquivo. Execuções: https://github.com/oenzoalmeida/numerilab/actions/workflows/deploy-firebase.yml
 - Prévia no Firebase: suspensa até confirmar as permissões da identidade WIF.
 - PR #24: encerrado, com a cobertura das alterações conferida na `main`.
-- Renomeação do repositório: não realizada. As 23 branches antigas seguem no repositório e a exclusão depende de autorização expressa.
+- Renomeação do repositório: realizada em 29/12/2026, com as referências atualizadas. As 23 branches antigas foram excluídas em 28/12, com a cabeça de cada uma registrada.
 - CI: validada na `main` em 13/12/2026 (execução 118).
 
 ## Relação com Ciência da Computação

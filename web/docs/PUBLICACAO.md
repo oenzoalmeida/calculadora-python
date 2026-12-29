@@ -10,7 +10,7 @@ Este documento separa dois conceitos que envelhecem em ritmos diferentes: a revi
 
 É a revisão que o Firebase Hosting serve no momento. Ela é identificável sem consultar este arquivo: a última execução bem-sucedida do workflow "Deploy Web (Firebase Hosting)" na main guarda o SHA publicado, e o registro do Hosting guarda a versão entregue.
 
-- Execuções do workflow: https://github.com/oenzoalmeida/calculadora-python/actions/workflows/deploy-firebase.yml
+- Execuções do workflow: https://github.com/oenzoalmeida/numerilab/actions/workflows/deploy-firebase.yml
 
 ## Situação da etapa
 
