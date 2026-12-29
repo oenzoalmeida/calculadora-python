@@ -76,8 +76,8 @@ python experimentos/rodar_experimentos.py
 ### Versão desktop (Python)
 
 ```bash
-git clone https://github.com/oenzoalmeida/calculadora-python.git
-cd calculadora-python
+git clone https://github.com/oenzoalmeida/numerilab.git
+cd numerilab
 python main.py
 ```
 
@@ -96,7 +96,7 @@ python -m http.server 8000 --directory web
 ## Estrutura do projeto
 
 ```
-calculadora-python/
+numerilab/
 ├── calculadora.py          # lógica da versão original (preservada)
 ├── main.py                 # calculadora Tkinter com acesso ao NumeriLab
 ├── numerilab/              # núcleo Python e adaptador desktop separado
